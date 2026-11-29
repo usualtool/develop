@@ -1,22 +1,19 @@
 <{include "$pubtemp/head.cms"}>
-    <div class="main-panel">
-        <div class="content">
-            <div class="page-inner">
-                <div class="page-header">
-                    <h4 class="page-title"><{$title}></h4>
-                    <ul class="breadcrumbs">
-                        <li class="nav-home">
-                            <a href="./">
-                                <i class="fa fa-home"></i>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="<{$develop}>/">
+                                <i class="fas fa-home"></i>
                             </a>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             管理员
                         </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <{item=>$module,$backitem}>
                         </li>
                     </ul>
@@ -28,6 +25,7 @@
                         </div>
                     </div>
                     <div class="card-body">
+                        <div class="table-responsive" id="ut-auto">
                         <table class="table table-hover">
                             <thead>
                                 <tr>
@@ -53,7 +51,7 @@
                                         <a href="<{url=>Link("ut-power","","do=update&id=".$rows["id"]."&state=0")}>"><span class="text-danger">终止</span></a>
                                     <{/if}>
                                     </td>
-                                    <td><div class="avatar avatar-xs"><img src="<{$rows->avatar}>" class="avatar-img rounded-circle"></div></td>
+                                    <td><img src="<{$rows->avatar}>" class="rounded-circle border" width="20" height="20" alt=""></td>
                                     <td><{$rows->addtime}></td>
                                     <td>
                                     <{if $rows["state"]==0}>
@@ -68,6 +66,7 @@
                                 <{/loop}>
                             </tbody>
                         </table>
+                        </div>
                     </div>
                 </div>
             </div>

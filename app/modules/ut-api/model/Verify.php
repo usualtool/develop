@@ -14,10 +14,16 @@ class Verify{
         $referer=$headers["HTTP_REFERER"] ?? "";
         $api=Data::QueryData("cms_api","","","","1")["querydata"][0];
         $white=explode(",",$api["white"]);
-        if(Inc::Contain(parse_url($origin,PHP_URL_HOST),$white)){
+        $orighost=parse_url($origin,PHP_URL_HOST);
+        if($orighost!==null && $orighost!==false && Inc::Contain($orighost,$white)){
             header('Access-Control-Allow-Origin: '.$origin);
+            header('Access-Control-Allow-Headers: appid,time,nonce,sign,secret,content-type');
         }
-        if(!Inc::Contain($config["APPURL"],$referer) && !Inc::Contain(parse_url($referer,PHP_URL_HOST),$white)){
+        $refhost=parse_url($referer,PHP_URL_HOST);
+        $apphost=parse_url($config["APPURL"],PHP_URL_HOST);
+        $trusted=($refhost!==null && $refhost!==false && ($refhost===$apphost || Inc::Contain($refhost,$white)))
+            || ($orighost!==null && $orighost!==false && ($orighost===$apphost || Inc::Contain($orighost,$white)));
+        if(!$trusted){
             Inc::GoUrl('','[{"error":"Origin Error"}]');
         }
         return $api;

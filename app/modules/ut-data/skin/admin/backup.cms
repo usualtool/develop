@@ -1,40 +1,34 @@
 <{include "$pubtemp/head.cms"}> 
-    <div class="main-panel">
-        <div class="content">
-            <div class="page-inner">
-                <div class="page-header">
-                    <h4 class="page-title"><{$title}></h4>
-                    <ul class="breadcrumbs">
-                        <li class="nav-home">
-                            <a href="./">
-                                <i class="fa fa-home"></i>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="<{$develop}>/">
+                                <i class="fas fa-home"></i>
                             </a>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <{$title}>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             备份还原
                         </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <{item=>$module,$backitem}>
                         </li>
                     </ul>
                 </div>
                 <div class="card">
                     <div class="card-header">
-                        <div class="card-head-row">
+                        <div class="d-flex justify-content-between align-items-center w-100">
                             <div class="card-title">
                                 <{if $dbtype=="mysql"}>
                                 <a class="btn btn-success" style="color:white;" href="<{url=>Link("ut-data","backup","do=sql-backup")}>">
-                                <span class="btn-label">
-                                    <i class="fa fa-database"></i>
+                                <span class="me-1">
+                                    <i class="fas fa-database"></i>
                                 </span>
                                 备份数据库
                                 </a>
@@ -43,6 +37,7 @@
                         </div>
                     </div>
                     <div class="card-body">
+                        <div class="table-responsive" id="ut-auto">
                         <table class="table table-hover" id="ut-table">
                             <thead>
                                 <tr>
@@ -55,7 +50,7 @@
                             <tbody>
                                 <{if $dbtype!="mysql"}>
                                 <tr>
-                                    <td colspan="4" class="text-warning"><i class="fa fa-exclamation-triangle"></i> 当前数据库类型为 <{$dbtype}>，在线备份/还原仅支持 MySQL</td>
+                                    <td colspan="4" class="text-warning"><i class="fas fa-exclamation-triangle"></i> 当前数据库类型为 <{$dbtype}>，在线备份/还原仅支持 MySQL</td>
                                 </tr>
                                 <{else}>
                                 <{loop=>$data $rows}>
@@ -72,6 +67,7 @@
                                 <{/if}>
                             </tbody>
                         </table>
+                        </div>
                     </div>
                 </div>
             </div>

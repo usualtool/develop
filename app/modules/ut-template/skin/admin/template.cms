@@ -1,40 +1,37 @@
 <{include "$pubtemp/head.cms"}>
-    <div class="main-panel">
-        <div class="content">
-            <div class="page-inner">
-                <div class="page-header">
-                    <h4 class="page-title"><{$title}></h4>
-                    <ul class="breadcrumbs">
-                        <li class="nav-home">
-                            <a href="./">
-                                <i class="fa fa-home"></i>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="<{$develop}>/">
+                                <i class="fas fa-home"></i>
                             </a>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             整站模板市场
                         </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <{item=>$module,$backitem}>
                         </li>
                     </ul>
                 </div>
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">模板市场</h4>
+                        <div class="card-title">模板市场</div>
                     </div>
                     <div class="card-body">
-                        <ul class="nav nav-pills nav-secondary" id="pills-tab" role="tablist">
-                            <li class="nav-item submenu">
-                                <a class="nav-link active show" id="g-tab" data-toggle="pill" href="#g" role="tab" aria-controls="g" aria-selected="true">官方模板</a>
+                        <ul class="nav nav-pills nav small" id="pills-tab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active show" id="g-tab" data-bs-toggle="pill" href="#g" role="tab" aria-controls="g" aria-selected="true">官方模板</a>
                             </li>
-                            <li class="nav-item submenu">
-                                <a class="nav-link" id="b-tab" data-toggle="pill" href="#b" role="tab" aria-controls="b" aria-selected="false">推送模板</a>
+                            <li class="nav-item">
+                                <a class="nav-link" id="b-tab" data-bs-toggle="pill" href="#b" role="tab" aria-controls="b" aria-selected="false">推送模板</a>
                             </li>
-                            <li class="nav-item submenu">
-                                <a class="nav-link" id="s-tab" data-toggle="pill" href="#s" role="tab" aria-controls="s" aria-selected="false">私有模板</a>
+                            <li class="nav-item">
+                                <a class="nav-link" id="s-tab" data-bs-toggle="pill" href="#s" role="tab" aria-controls="s" aria-selected="false">私有模板</a>
                             </li>
                         </ul>
                         <div class="tab-content mt-2 mb-3" id="pills-tabContent">
@@ -42,17 +39,17 @@
                                 <div class="row">
                                 <{loop=>$pubilc_template $rows}>
                                     <div class="col-sm-6 col-md-3">
-                                        <div class="card card-stats card-round">
+                                        <div class="card card">
                                             <div class="card-body">
-                                                <div class="col col-stats ml-3 ml-sm-0">
-                                                    <div class="numbers">
+                                                <div class="col me-3 me-md-0">
+                                                    <div class="">
                                                         <p>
-                                                        <img src="<{$rows->picurl}>" class="avatar-img" style="width:100%;height:250px;">
+                                                        <img src="<{$rows->picurl}>" class="ut-tpl-pic rounded" alt="">
                                                         </p>
                                                         <h5 class="card-title" style="font-size:16px;font-weight:bold;"><{$rows->title}></h5>
-                                                        <p class="card-category"><{$rows->lang}></p>
-                                                        <p class="card-category"><{$rows->isfree}></p>
-                                                        <p class="card-category">
+                                                        <p class="text-muted small"><{$rows->lang}></p>
+                                                        <p class="text-muted small"><{$rows->isfree}></p>
+                                                        <p class="text-muted small">
                                                         <{php=>
                                                             if(usualtool\Lib\Data::QueryData("cms_template","","tid='{return=>$rows->tid}'","","")["querynum"]>0):
                                                                 echo"已同步 | <a href='".usualtool\Lib\Route::Link("ut-template","template","do=uninstall&tid={return=>$rows->tid}")."'>卸载</a>";
@@ -105,19 +102,19 @@
                                 <div class="row">
                                 <{loop=>$private_template $rows}>
                                     <div class="col-sm-6 col-md-3">
-                                        <div class="card card-stats card-round">
+                                        <div class="card card">
                                             <div class="card-body">
                                                 <div class="row align-items-center">
-                                                    <div class="col-icon">
-                                                        <div class="icon-big text-center icon-primary bubble-shadow-small" style="font-size:12px;color:white;">
+                                                    <div class="col-auto">
+                                                        <div class="fs-1 text-center text-primary" style="font-size:12px;color:white;">
                                                             <{$rows->tid}>
                                                         </div>
                                                     </div>
-                                                    <div class="col col-stats ml-3 ml-sm-0">
-                                                        <div class="numbers">
+                                                    <div class="col me-3 me-md-0">
+                                                        <div class="">
                                                             <h5 class="card-title" style="font-size:16px;font-weight:bold;"><{$rows->title}></h5>
-                                                            <p class="card-category"><{$rows->auther}></p>
-                                                            <p class="card-category">
+                                                            <p class="text-muted small"><{$rows->auther}></p>
+                                                            <p class="text-muted small">
                                                                 <{php=>
                                                                     if(usualtool\Lib\Data::QueryData("cms_template","","tid='{return=>$rows->tid}'","","")["querynum"]>0):
                                                                         echo"已同步 | <a href='".usualtool\Lib\Route::Link("ut-template","template","do=uninstall&tid={return=>$rows->tid}")."'>卸载</a>";

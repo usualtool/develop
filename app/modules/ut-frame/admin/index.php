@@ -23,7 +23,7 @@ class Index{
         /**
          * 写入登录日志
          */
-        $this->app->Runin("loginlog",Data::QueryData("cms_admin_log","","","logintime desc","0,6")["querydata"]);
+        $this->app->Runin("loginlog",Data::QueryData("cms_admin_log","","","logintime desc","0,5")["querydata"]);
         /**
          * 载入模板
          */

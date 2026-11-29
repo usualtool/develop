@@ -1,327 +1,167 @@
 <!DOCTYPE html>
 <html lang="zh">
 <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><{if $module=="ut-frame"}>首页<{else}><{$title}><{/if}> - <{$appname}></title>
-    <meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
-    <link rel="stylesheet" href="<{$appurl}>/assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="<{$appurl}>/assets/css/buttons.min.css"/>
-    <link rel="stylesheet" href="<{$appurl}>/assets/css/fontawesome.min.css">
-    <link rel="stylesheet" href="<{$appurl}>/assets/css/style.css">
+    <link href="<{$appurl}>/assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="<{$appurl}>/assets/css/fontawesome.min.css" rel="stylesheet">
+    <link href="<{$appurl}>/assets/css/sweetalert2.min.css" rel="stylesheet">
+    <link href="<{$appurl}>/assets/css/style.css?v=38" rel="stylesheet">
     <script src="<{$appurl}>/assets/js/jquery.min.js"></script>
-    <script src="<{$appurl}>/assets/js/popper.min.js"></script>
-    <script src="<{$appurl}>/assets/js/bootstrap.min.js"></script>
+    <script src="<{$appurl}>/assets/js/bootstrap.bundle.min.js"></script>
+    <script>window.UT_APPURL="<{$appurl}>";window.UT_DEVELOP="<{$develop}>";</script>
 </head>
 <body>
-    <div class="wrapper">
-        <!--using: data-background-color="blue | purple | light-blue | green | orange | red"-->
-        <div class="main-header" data-background-color="light-blue">
-            <!-- Logo Header -->
-            <div class="logo-header">
-                <a href="./" class="logo">
-                    <font class="navbar-brand" style="color:white;">UT Develop</font>
-                </a>
-                <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse" data-target="collapse" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon">
-                        <i class="fa fa-bars"></i>
-                    </span>
-                </button>
-                <button class="topbar-toggler more"><i class="fa fa-ellipsis-v"></i></button>
-                <div class="navbar-minimize">
-                    <button class="btn btn-minimize btn-rounded">
-                        <i class="fa fa-bars"></i>
-                    </button>
+<!--using: data-background-color="blue | purple | light-blue | green | orange | red"-->
+<div class="container-fluid px-0">
+    <div class="row g-0">
+        <!-- Logo Header -->
+        <header class="col-12 navbar navbar-expand navbar-dark bg-primary sticky-top">
+            <div class="container-fluid px-0">
+                <div class="row g-0 w-100 align-items-center">
+                    <div class="col-auto col-md-2 d-flex align-items-center px-3">
+                        <a class="navbar-brand fw-bold" href="<{$develop}>/">UT Develop <sup class="badge text-bg-light fw-normal">v<{$version}></sup></a>
+                    </div>
+                    <!-- End Logo Header -->
+                    <div class="col col-md-10 d-flex align-items-center px-3">
+                        <div class="position-relative ms-2 me-3 d-none d-lg-block">
+                            <input type="search" class="form-control form-control-sm type-ahead__input" placeholder="搜索功能模块 ..." aria-label="搜索">
+                            <ul class="type-ahead__suggestions list-unstyled bg-white rounded shadow p-2 mb-0 position-absolute top-100 start-0 w-100 d-none"></ul>
+                        </div>
+                        <!-- Navbar Header -->
+                        <ul class="navbar-nav align-items-center ms-auto">
+                    <li class="nav-item d-none d-md-block"><a class="nav-link" href="<{url=>Link("ut-frame","update")}>" title="系统更新"><i class="fas fa-sync-alt"></i></a></li>
+                    <li class="nav-item d-none d-md-block"><a class="nav-link" href="<{url=>Link("ut-frame","syslog")}>" title="系统日志"><i class="fas fa-location-arrow"></i></a></li>
+                    <li class="nav-item d-none d-md-block"><a class="nav-link" href="<{url=>Link("ut-frame","task")}>" title="在建项目"><i class="fas fa-history"></i></a></li>
+                    <li class="nav-item dropdown d-none d-md-block">
+                        <a class="nav-link" href="#" id="notifDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="官方消息"><i class="fas fa-bell"></i>
+                        <!--<span class="notification">0</span>-->
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notifDropdown">
+                            <li><h6 class="dropdown-header">官方消息</h6></li>
+                            <{loop=>$message $rows}>
+                            <li><div class="dropdown-item-text small"><span class="badge bg-success rounded-circle p-1 me-2"><{inc=>CnSubStr($rows,1)}></span><{$rows}></div></li>
+                            <{/loop}>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="<{$admin_user}>">
+                            <img src="<{$admin_avatar}>" alt="" class="rounded-circle me-1" width="28" height="28">
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><div class="dropdown-item-text"><strong><{$admin_user}></strong><br><small class="text-muted"><{$admin_role}><br>IP: <{inc=>GetIp()}></small></div></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="<{url=>Link("ut-power","admin","id=".$admin_id)}>"><i class="fas fa-user-tie fa-fw me-2"></i>账户</a></li>
+                            <li><a class="dropdown-item" href="<{url=>Link("ut-power","admin","id=".$admin_id)}>"><i class="fas fa-key fa-fw me-2"></i>修改密码</a></li>
+                            <li><a class="dropdown-item" href="<{url=>Link("ut-frame","login","do=out")}>"><i class="fas fa-sign-out-alt fa-fw me-2"></i>退出系统</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item d-md-none"><button class="btn btn-link nav-link px-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarNav" aria-controls="sidebarNav" aria-label="菜单"><i class="fas fa-bars"></i></button></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-            <!-- End Logo Header -->
-            <!-- Navbar Header -->
-            <nav class="navbar navbar-header navbar-expand-lg">
-                <div class="container-fluid">
-                    <div class="collapse" id="search-nav">
-                        <div class="navbar-left navbar-form nav-search mr-md-3">
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                <button type="button" class="btn btn-search pr-1">
-                                        <i class="fa fa-search search-icon"></i>
-                                    </button>
-                                </div>
-                                <input type="text" placeholder="搜索功能模块 ..." class="form-control type-ahead__input">
-                                <ul class="type-ahead__suggestions hidden"></ul>
-                            </div>
-                        </div>
-                    </div>
-                    <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
-                        <li class="nav-item toggle-nav-search hidden-caret">
-                            <a class="nav-link" data-toggle="collapse" href="#search-nav" role="button" aria-expanded="false" aria-controls="search-nav">
-                                <i class="fa fa-search"></i>
-                            </a>
-                        </li>                        
-                        <li class="nav-item dropdown hidden-caret submenu">
-                            <a href="<{url=>Link("ut-frame","update")}>" title="系统更新">
-                            <div class="custom-toggle"><i class="fas fa-sync-alt"></i></div>
-                            </a>
-                        </li>
-                        <li class="nav-item hidden-caret">
-                            <a class="nav-link" title="系统日志" href="<{url=>Link("ut-frame","syslog")}>"><i class="fas fa-location-arrow"></i></a>
-                        </li>
-                        <li class="nav-item hidden-caret">
-                            <a class="nav-link" title="在建项目" href="<{url=>Link("ut-frame","task")}>"><i class="fas fa-history"></i></a>
-                        </li>
-                        <li class="nav-item dropdown hidden-caret" style="margin-right:20px;">
-                            <a class="nav-link dropdown-toggle" href="#" title="官方消息" id="notifDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class="fa fa-bell"></i>
-                                <!--<span class="notification">0</span>-->
-                            </a>
-                            <ul class="dropdown-menu notif-box animated fadeIn" aria-labelledby="notifDropdown">
-                                <li>
-                                    <div class="dropdown-title">官方消息</div>
-                                </li>
-                                <li>
-                                    <div class="scroll-wrapper notif-scroll scrollbar-outer" style="position: relative;">
-                                    <div class="notif-scroll scrollbar-outer scroll-content" style="height: auto; margin-bottom: 0px; margin-right: 0px; max-height: 0px;">
-                                        <div class="notif-center" style="margin: 10px 0;">
-                                        <{loop=>$message $rows}>
-                                        <div class="row" style="margin-left:0;margin-right:0px;margin-bottom: 10px;">
-                                                    <div class="notif-icon notif-primary col-md-2">
-                                                    <i style="background: #35cd3a!important;
-                                                    font-style: inherit;display: inline-flex;width: 35px;height: 35px;align-items: center;
-                                                    justify-content: center;border-radius: 50%;color: #fff!important;">
-                                                        <{inc=>CnSubStr($rows,1)}>
-                                                    </i>
-                                                    </div>
-                                            <div class="notif-content col-md-10">
-                                                <span class="block" style="font-size:14px;">
-                                                    <{$rows}>
-                                                </span> 
-                                            </div>
-                                        </div>
-                                        <{/loop}>
-                                    </div>
-                                    <div class="scroll-element scroll-x">
-                                    <div class="scroll-element_outer">
-                                    <div class="scroll-element_size"></div>
-                                    <div class="scroll-element_track"></div>
-                                    <div class="scroll-bar ui-draggable ui-draggable-handle"></div>
-                                    </div>
-                                    </div>
-                                    <div class="scroll-element scroll-y">
-                                    <div class="scroll-element_outer">
-                                    <div class="scroll-element_size"></div>
-                                    <div class="scroll-element_track"></div>
-                                    <div class="scroll-bar ui-draggable ui-draggable-handle"></div>
-                                    </div>
-                                    </div>
-                                    </div>
-                                </li>
-                                <li>
-                                    <a class="see-all" href="javascript:void(0);">关闭<i class="fa fa-angle-right"></i> </a>
-                                </li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown hidden-caret">
-                            <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
-                                <div class="avatar-sm">
-                                    <img src="<{$admin_avatar}>" alt="..." class="avatar-img rounded-circle">
-                                </div>
-                            </a>
-                            <ul class="dropdown-menu dropdown-user animated fadeIn">
-                                <li>
-                                    <div class="user-box">
-                                        <div class="avatar-lg"><img src="<{$admin_avatar}>" alt="image profile" class="avatar-img rounded"></div>
-                                        <div class="u-text">
-                                            <h4><{$admin_user}></h4>
-                                            <p class="text-muted"><{$admin_role}></p>
-                                            <p class="text-muted">IP: <{inc=>GetIp()}></p>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="dropdown-divider"></div>
-                                    <a class="dropdown-item" href="<{url=>Link("ut-power","admin","id=".$admin_id)}>">
-                                        <i class="fas fa-user-tie"></i> 账户
-                                    </a>
-                                    <div class="dropdown-divider"></div>
-                                    <a class="dropdown-item" href="<{url=>Link("ut-frame","login","do=out")}>">
-                                        <i class="fa fa-sign-out-alt" aria-hidden="true"></i> 退出系统
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-            <!-- End Navbar -->
-        </div>
+        </header>
+        <!-- End Navbar -->
         <!-- Sidebar -->
-        <div class="sidebar">
-            <div class="sidebar-background"></div>
-            <div class="sidebar-wrapper scrollbar-inner">
-                <div class="sidebar-content">
-                    <div class="user">
-                        <div class="border avatar-sm float-left mr-2">
-                            <img src="<{$admin_avatar}>" alt="..." class="avatar-img rounded-circle">
-                        </div>
-                        <div class="info">
-                            <a data-toggle="collapse" href="#collapseExample" aria-expanded="true">
-                                <span>
-                                    <{$admin_user}>
-                                    <span class="user-level"><{$admin_role}></span>
-                                    <span class="caret"></span>
-                                </span>
-                            </a>
-                            <div class="clearfix"></div>
-                            <div class="collapse in" id="collapseExample">
-                                <ul class="nav">
-                                    <li>
-                                        <a href="<{url=>Link("ut-power","adminx","id=".$admin_id)}>">
-                                            <span class="link-collapse">修改密码</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="<{url=>Link("ut-frame","login","do=out")}>">
-                                            <span class="link-collapse">退出</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <ul class="nav">
-                        <li class="nav-item <{php=>if(return=>$module=="ut-frame"):echo"active";endif;}>">
-                            <a href="<{$develop}>/">
-                                <i class="fas fa-home"></i>
-                                <p>首页</p>
-                            </a>
-                        </li>
-                        <{php=>
-                            if(return=>$module!="ut-frame"):
-                                $this_nav=return=>$module;
-                                $this_nav_data=usualtool\Lib\Data::QueryData("cms_module","","mid='$this_nav'")["querydata"][0];
-                                echo"<li class=\"nav-item\" style=\"border:1px dashed #eee;width:90%;margin:auto;\">";
-                                    echo"<a class=\"text-danger border-bottom bg-light\"><span class=\"text-dark mr-2\">当前</span>".$this_nav_data["modname"]."</a>";
-                                if(!empty($this_nav_data["backitem"])):
-                                                echo"<ul class=\"nav nav-collapse\" style=\"padding-bottom:0px;padding-top:0px;margin-bottom:0px\">\r\n";
-                                                    $this_backitem=explode(',',$this_nav_data["backitem"]);
-                                                    for($j=0;$j<count($this_backitem);$j++):
-                                                        $this_sm_nav=explode(':',$this_backitem[$j]);
-                                                        if(!isset($this_sm_nav[1])){$this_sm_nav[1]="";}
-                                                        echo"<li>\r\n";
-                                                            echo"<a href='".usualtool\Lib\Route::Link($this_nav_data["mid"],$this_sm_nav[1])."' style=\"padding:5px 25px !important;\">\r\n";
-                                                                echo"<span class=\"sub-item\">".$this_sm_nav[0]."</span>\r\n";
-                                                            echo"</a>\r\n";
-                                                        echo"</li>\r\n";
-                                                    endfor;
-                                                echo"</ul>\r\n";
-                                        endif;
-                                echo"</li>";
-                            endif;
-                        }>
-                        <{if !empty($custmods)}>
-                            <!--自定义模块-->
-                            <li class="nav-section">
-                                <h4 class="text-section">自定义模块</h4>
-                            </li>
-                            <{loop=>$custmods as $rows}>
-                                <{if empty($rows["backitem"])}>
-                                    <li class="nav-item <{php=>if(return=>$module==return=>$rows->mid):echo"active";endif;}>">
-                                        <a href="<{url=>Link($rows["mid"])}>">
-                                                <i class="fas fa-sort"></i>
-                                                <p><{$rows->modname}></p>
-                                        </a>
-                                    </li>
-                                <{else}>
-                                    <li class="nav-item <{php=>if(return=>$module==return=>$rows->mid):echo"submenu";endif;}>">
-                                        <a data-toggle="collapse" href="#<{$rows->mid}>">
-                                            <i class="fas fa-sort"></i>
-                                            <p><{$rows->modname}></p>
-                                            <span class="caret"></span>
-                                        </a>
-                                        <div class="collapse <{php=>if(return=>$module==return=>$rows->mid):echo"show";endif;}>" id="<{$rows->mid}>">
-                                            <ul class="nav nav-collapse">
-                                            <{php=>
-                                            $navs=explode(",",return=>$rows->backitem);
-                                            for($k=0;$k<count($navs);$k++):
-                                            $navtitle=explode(":",$navs[$k])[0];
-                                            $navurl=explode(":",$navs[$k])[1] ?? "";
-                                            }>
-                                                <li>
-                                                    <a href="<{php=>echo usualtool\Lib\Route::Link(return=>$rows->mid,$navurl);}>">
-                                                        <span class="sub-item"><{php=>echo$navtitle}></span>
-                                                    </a>
-                                                </li>
-                                            <{php=>endfor;}>
-                                            </ul>
-                                        </div>
-                                    </li>
-                                <{/if}>
-                            <{/loop}>
-                        <{/if}>
-                        <!--底层模块-->
-                        <{if $develop_open==1}>
-                            <li class="nav-section">
-                                <h4 class="text-section">底层模块</h4>
-                            </li>
-                            <{loop=>$modules as $rows}>
-                                <{if empty($rows["backitem"])}>
-                                    <li class="nav-item <{php=>if(return=>$module==return=>$rows->mid):echo"active";endif;}>">
-                                        <a href="<{url=>Link($rows["mid"])}>">
-                                            <{if $rows["mid"]=="ut-cac"}>
-                                                <i class="fas fa-chalkboard"></i>
-                                            <{else}>
-                                                <i class="fas fa-th-large"></i>
-                                            <{/if}>
-                                            <p><{$rows->modname}></p>
-                                        </a>
-                                    </li>
-                                <{else}>    
-                                    <li class="nav-item <{php=>if(return=>$module==return=>$rows->mid):echo"submenu";endif;}>">
-                                        <a data-toggle="collapse" href="#<{$rows->mid}>">
-                                            <{if $rows["mid"]=="ut-module"}>
-                                                <i class="fa fa-cubes"></i>
-                                            <{else if $rows["mid"]=="ut-plugin"}>
-                                                <i class="fa fa-plug"></i>
-                                            <{else if $rows["mid"]=="ut-template"}>
-                                                <i class="fas fa-layer-group"></i>
-                                            <{else if $rows["mid"]=="ut-system"}>
-                                                <i class="fa fa-cogs"></i>
-                                            <{else if $rows["mid"]=="ut-data"}>
-                                                <i class="fa fa-database"></i>
-                                            <{else if $rows["mid"]=="ut-oauth"}>
-                                                <i class="fa fa-hands-helping"></i>
-                                            <{else if $rows["mid"]=="ut-api"}>
-                                                <i class="fa fa-code-branch"></i>
-                                            <{else if $rows["mid"]=="ut-ai"}>
-                                                <i class="fa fa-brain"></i>
-                                            <{else if $rows["mid"]=="ut-power"}>
-                                                <i class="fas fa-user-secret"></i>
-                                            <{else}>
-                                                <i class="fas fa-th-large"></i>
-                                            <{/if}>
-                                            <p><{$rows->modname}></p>
-                                            <span class="caret"></span>
-                                        </a>
-                                        <div class="collapse <{php=>if(return=>$module==return=>$rows->mid):echo"show";endif;}>" id="<{$rows->mid}>">
-                                            <ul class="nav nav-collapse">
-                                            <{php=>
-                                            $navs=explode(",",return=>$rows->backitem);
-                                            for($k=0;$k<count($navs);$k++):
-                                            $navtitle=explode(":",$navs[$k])[0];
-                                            $navurl=explode(":",$navs[$k])[1] ?? "";
-                                            }>
-                                                <li>
-                                                    <a href="<{php=>echo usualtool\Lib\Route::Link(return=>$rows->mid,$navurl);}>">
-                                                        <span class="sub-item"><{php=>echo$navtitle}></span>
-                                                    </a>
-                                                </li>
-                                            <{php=>endfor;}>
-                                            </ul>
-                                        </div>
-                                    </li>
-                                <{/if}>
-                            <{/loop}>
-                        <{/if}>
-                    </ul>
-                </div>
+        <nav class="col-md-2 offcanvas-md offcanvas-start bg-white border-end py-2" tabindex="-1" id="sidebarNav" aria-labelledby="sidebarNavLabel">
+            <div class="offcanvas-header border-bottom">
+                <span class="offcanvas-title fw-bold" id="sidebarNavLabel">UT Develop</span>
+                <button type="button" class="btn-close" data-bs-toggle="offcanvas" data-bs-target="#sidebarNav" aria-label="关闭"></button>
             </div>
-        </div>
+            <div class="offcanvas-body flex-column p-0">
+            <div class="d-flex align-items-center px-3 pt-3 mb-3">
+                <img src="<{$admin_avatar}>" alt="" class="rounded-circle border me-2" width="36" height="36">
+                <div class="small"><div class="fw-bold"><{$admin_user}></div><div class="text-muted"><{$admin_role}></div></div>
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item <{php=>if(return=>$module=="ut-frame"):echo"active";endif;}>">
+                    <a class="nav-link <{php=>if(return=>$module=="ut-frame"):echo"active";endif;}>" href="<{$develop}>/"><i class="fas fa-home fa-fw me-2"></i>首页</a>
+                </li>
+                <{php=>
+                    if(return=>$module!="ut-frame"):
+                        $this_nav=return=>$module;
+                        $this_nav_data=usualtool\Lib\Data::QueryData("cms_module","","mid='$this_nav'")["querydata"][0];
+                        echo"<li class=\"nav-item border rounded mx-3 my-1 active\">";
+                            echo"<div class=\"nav-link fw-bold py-1\"><span class=\"text-muted small me-2\">当前</span><span class=\"text-danger\">".$this_nav_data["modname"]."</span></div>";
+                        if(!empty($this_nav_data["backitem"])):
+                                echo"<ul class=\"nav flex-column\">\r\n";
+                                    $this_backitem=explode(',',$this_nav_data["backitem"]);
+                                    for($j=0;$j<count($this_backitem);$j++):
+                                        $this_sm_nav=explode(':',$this_backitem[$j]);
+                                        if(!isset($this_sm_nav[1])){$this_sm_nav[1]="";}
+                                        echo"<li>\r\n";
+                                            echo"<a class=\"nav-link py-1\" href='".usualtool\Lib\Route::Link($this_nav_data["mid"],$this_sm_nav[1])."'>\r\n";
+                                                echo"<i class=\"fas fa-fw me-2\"></i><span class=\"small\">".$this_sm_nav[0]."</span>\r\n";
+                                            echo"</a>\r\n";
+                                        echo"</li>\r\n";
+                                    endfor;
+                                echo"</ul>\r\n";
+                        endif;
+                        echo"</li>";
+                    endif;
+                }>
+                <{if !empty($custmods)}>
+                    <!--自定义模块-->
+                    <li class="nav-item mt-3"><h6 class="nav-link disabled text-uppercase small fw-bold mb-0">自定义模块</h6></li>
+                    <{loop=>$custmods as $rows}>
+                        <{if empty($rows["backitem"])}>
+                            <li class="nav-item <{php=>if(return=>$module==return=>$rows->mid):echo"active";endif;}>">
+                                <a class="nav-link <{php=>if(return=>$module==return=>$rows->mid):echo"active";endif;}>" href="<{url=>Link($rows["mid"])}>"><i class="fas fa-sort fa-fw me-2"></i><{$rows->modname}></a>
+                            </li>
+                        <{else}>
+                            <li class="nav-item <{php=>if(return=>$module==return=>$rows->mid):echo"active";endif;}>">
+                                <a class="nav-link <{php=>if(return=>$module==return=>$rows->mid):echo"active";endif;}>" data-bs-toggle="collapse" href="#<{$rows->mid}>" role="button" aria-expanded="false"><i class="fas fa-sort fa-fw me-2"></i><{$rows->modname}></a>
+                                <div class="collapse <{php=>if(return=>$module==return=>$rows->mid):echo"show";endif;}>" id="<{$rows->mid}>">
+                                    <ul class="nav flex-column">
+                                    <{php=>
+                                    $navs=explode(",",return=>$rows->backitem);
+                                    for($k=0;$k<count($navs);$k++):
+                                    $navtitle=explode(":",$navs[$k])[0];
+                                    $navurl=explode(":",$navs[$k])[1] ?? "";
+                                    }>
+                                        <li><a class="nav-link py-1" href="<{php=>echo usualtool\Lib\Route::Link(return=>$rows->mid,$navurl);}>"><i class="fas fa-fw me-2"></i><span class="small"><{php=>echo$navtitle}></span></a></li>
+                                    <{php=>endfor;}>
+                                    </ul>
+                                </div>
+                            </li>
+                        <{/if}>
+                    <{/loop}>
+                <{/if}>
+                <!--底层模块-->
+                <{if $develop_open==1}>
+                    <li class="nav-item mt-3"><h6 class="nav-link disabled text-uppercase small fw-bold mb-0">底层模块</h6></li>
+                    <{loop=>$modules as $rows}>
+                        <{if empty($rows["backitem"])}>
+                            <li class="nav-item <{php=>if(return=>$module==return=>$rows->mid):echo"active";endif;}>">
+                                <a class="nav-link <{php=>if(return=>$module==return=>$rows->mid):echo"active";endif;}>" href="<{url=>Link($rows["mid"])}>">
+                                    <{if $rows["mid"]=="ut-cac"}><i class="fas fa-chalkboard fa-fw me-2"></i><{else}><i class="fas fa-th-large fa-fw me-2"></i><{/if}><{$rows->modname}>
+                                </a>
+                            </li>
+                        <{else}>
+                            <li class="nav-item <{php=>if(return=>$module==return=>$rows->mid):echo"active";endif;}>">
+                                <a class="nav-link <{php=>if(return=>$module==return=>$rows->mid):echo"active";endif;}>" data-bs-toggle="collapse" href="#<{$rows->mid}>" role="button" aria-expanded="false">
+                                    <{if $rows["mid"]=="ut-module"}><i class="fas fa-cubes fa-fw me-2"></i><{else if $rows["mid"]=="ut-plugin"}><i class="fas fa-plug fa-fw me-2"></i><{else if $rows["mid"]=="ut-template"}><i class="fas fa-layer-group fa-fw me-2"></i><{else if $rows["mid"]=="ut-system"}><i class="fas fa-cogs fa-fw me-2"></i><{else if $rows["mid"]=="ut-data"}><i class="fas fa-database fa-fw me-2"></i><{else if $rows["mid"]=="ut-oauth"}><i class="fas fa-hands-helping fa-fw me-2"></i><{else if $rows["mid"]=="ut-api"}><i class="fas fa-code-branch fa-fw me-2"></i><{else if $rows["mid"]=="ut-ai"}><i class="fas fa-brain fa-fw me-2"></i><{else if $rows["mid"]=="ut-power"}><i class="fas fa-user-secret fa-fw me-2"></i><{else}><i class="fas fa-th-large fa-fw me-2"></i><{/if}><{$rows->modname}>
+                                </a>
+                                <div class="collapse <{php=>if(return=>$module==return=>$rows->mid):echo"show";endif;}>" id="<{$rows->mid}>">
+                                    <ul class="nav flex-column">
+                                    <{php=>
+                                    $navs=explode(",",return=>$rows->backitem);
+                                    for($k=0;$k<count($navs);$k++):
+                                    $navtitle=explode(":",$navs[$k])[0];
+                                    $navurl=explode(":",$navs[$k])[1] ?? "";
+                                    }>
+                                        <li><a class="nav-link py-1" href="<{php=>echo usualtool\Lib\Route::Link(return=>$rows->mid,$navurl);}>"><i class="fas fa-fw me-2"></i><span class="small"><{php=>echo$navtitle}></span></a></li>
+                                    <{php=>endfor;}>
+                                    </ul>
+                                </div>
+                            </li>
+                        <{/if}>
+                    <{/loop}>
+                <{/if}>
+            </ul>
+            </div>
+        </nav>
         <!-- End Sidebar -->
+        <main class="col-md-10 col-lg-10 px-3">

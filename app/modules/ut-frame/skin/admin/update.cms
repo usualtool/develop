@@ -4,9 +4,9 @@
         #ad{line-height:0.5rem}
         #ad img{width:100%;}
     </style>
-    <div class="main-panel">
-        <div class="content">
-            <div class="page-inner">
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
                 <div class="row">
                     <div class="col-md-7">
                         <div class="card">
@@ -14,20 +14,20 @@
                                 <div class="card-title">在线更新<span style="float:right;font-size:12px;">当前版本: <{$version}></span></div>
                             </div>
                             <div class="card-body">
-                                <ol class="activity-feed">
+                                <ol class="list-unstyled">
                                 <{php=>$i=0;}>
                                 <{loop=>$updatelog $rows}>
                                 <{php=>
                                     $i=$i+1;
                                     if($i<11):
                                 }>
-                                    <li class="feed-item feed-item-secondary">
+                                    <li class="mb-2 small text-muted text-secondary">
                                       <div class="row">
                                       <div class="col-md-3">
-                                        <time class="date" datetime="<{split=>$rows,"^",1}>"><{split=>$rows,"^",1}></time>
+                                        <time class="small text-muted" datetime="<{split=>$rows,"^",1}>"><{split=>$rows,"^",1}></time>
                                       </div>
                                       <div class="col-md-6">
-                                        <span class="text"><{split=>$rows,"^",0}></span>
+                                        <span class=""><{split=>$rows,"^",0}></span>
                                       </div>
                                       <div class="col-md-3">
                                         <a target="_blank" href="<{$update}>/<{split=>$rows,"^",1}>.zip">下载</a> | 
@@ -56,11 +56,11 @@
                         </div>
                     </div>
                     <div class="col-md-5">
-                        <div class="card card-info bg-info-gradient bubble-shadow">
+                        <div class="card card bg-info">
                             <div class="card-header">
                                 <div class="card-title" style="font-size:1.2rem"><strong>AD</strong></div>
-                                <div class="card-category">为了UT开源项目继续发展，欢迎捐赠我们。</div>
-                                <div><img src="/assets/ut-logo.png"></div>
+                                <div class="text-muted small">为了UT开源项目继续发展，欢迎捐赠我们。</div>
+                                <div class="h5 fw-bold mt-2">UsualTool Framework</div>
                             </div>
                             <div class="card-body pb-0">
                                 <div class="mb-4">

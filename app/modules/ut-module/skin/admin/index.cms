@@ -1,66 +1,62 @@
 <{include "$pubtemp/head.cms"}>
-    <div class="main-panel">
-        <div class="content">
-            <div class="page-inner">
-                <div class="page-header">
-                    <h4 class="page-title"><{$title}></h4>
-                    <ul class="breadcrumbs">
-                        <li class="nav-home">
-                            <a href="./">
-                                <i class="fa fa-home"></i>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="<{$develop}>/">
+                                <i class="fas fa-home"></i>
                             </a>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             管理模块
                         </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <{item=>$module,$backitem}>
                         </li>
                     </ul>
                 </div>
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">已安装模块</h4>
+                        <div class="card-title"><i class="fas fa-puzzle-piece me-2"></i>已安装模块</div>
                     </div>
                     <div class="card-body">
                         <div class="row">
                             <{loop=>$module_ $rows}>
-                                <div class="col-sm-6 col-md-3">
-                                    <div class="card card-stats card-round">
-                                        <div class="card-body">
-                                            <div class="row align-items-center">
-                                                <div class="col-icon">
-                                                    <div class="icon-big text-center <{if $rows["bid"]==3}>icon-danger<{else}>icon-primary<{/if}> bubble-shadow-small" style="font-size:12px;color:white;">
-                                                        <{$rows->mid}>
-                                                    </div>
-                                                </div>
-                                                <div class="col col-stats ml-3 ml-sm-0">
-                                                    <div class="numbers">
-                                                        <h5 class="card-title" style="font-size:16px;font-weight:bold;"><{$rows->modname}></h5>
-                                                        <p class="card-category">
-                                                        <{if $rows["bid"]==1}>
-                                                            内容模块
-                                                        <{elseif $rows["bid"]==2}>
-                                                            交互模块
-                                                        <{elseif $rows["bid"]==3}>
-                                                            底层模块
-                                                        <{/if}>
-                                                        </p>
-                                                        <p class="card-category">
-                                                        <a href="<{url=>Link($rows["mid"],$rows["modurl"])}>">使用</a> 
-                                                        <{if $rows["bid"]!=3}>| 
-                                                        <a href="<{url=>Link("ut-module","","do=uninstall&mid=".$rows["mid"])}>">卸载</a>
-                                                        <{/if}>
-                                                        </p>
-                                                    </div>
-                                                </div>
+                            <div class="col-6 col-md-3 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="row align-items-center">
+                                            <div class="col-auto">
+                                                <{if $rows["bid"]==3}>
+                                                <div class="fs-1 text-center text-secondary"><i class="fas fa-cogs"></i></div>
+                                                <{else}>
+                                                <div class="fs-1 text-center text-primary"><i class="fas fa-th-large"></i></div>
+                                                <{/if}>
+                                            </div>
+                                            <div class="col overflow-hidden">
+                                                <h6 class="card-title h6 mb-0 text-break"><{$rows->modname}></h6>
+                                                <p class="text-muted small mb-1"><{$rows->mid}></p>
+                                                <p class="mb-1">
+                                                    <{if $rows["bid"]==1}>
+                                                    <span class="badge text-bg-primary">内容</span>
+                                                    <{elseif $rows["bid"]==2}>
+                                                    <span class="badge text-bg-success">交互</span>
+                                                    <{else}>
+                                                    <span class="badge text-bg-secondary">底层</span>
+                                                    <{/if}>
+                                                </p>
+                                                <p class="small mb-0">
+                                                    <a href="<{url=>Link($rows["mid"],$rows["modurl"])}>">使用</a>
+                                                    <{if $rows["bid"]!=3}>| <a href="<{url=>Link("ut-module","","do=uninstall&mid=".$rows["mid"])}>">卸载</a><{/if}>
+                                                </p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
+                            </div>
                             <{/loop}>
                         </div>
                     </div>

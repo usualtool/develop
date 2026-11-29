@@ -1,28 +1,22 @@
 <{include "$pubtemp/head.cms"}>
-    <div class="main-panel">
-        <div class="content">
-            <div class="page-inner">
-                <div class="page-header">
-                    <h4 class="page-title"><{$title}></h4>
-                    <ul class="breadcrumbs">
-                        <li class="nav-home">
-                            <a href="./">
-                                <i class="fa fa-home"></i>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="<{$develop}>/">
+                                <i class="fas fa-home"></i>
                             </a>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <{$title}>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             SQL查询
                         </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <{item=>$module,$backitem}>
                         </li>
                     </ul>
@@ -30,11 +24,11 @@
                 <div class="card">
                     <div class="card-body">
                         <form action="<{url=>Link("ut-data","sql","do=sql")}>" method="post" name="form" onSubmit="return checkform();">
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <label for="disableinput">SQL语句</label>
                                 <textarea class="form-control" id="sql" name="sql" rows="5"><{post=>sql}></textarea>
                             </div>
-                            <div class="form-group">
+                            <div class="mb-3">
                             <button class="btn btn-info">执行</button>
                         </form>
                     </div>

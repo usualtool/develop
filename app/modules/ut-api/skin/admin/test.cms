@@ -1,28 +1,22 @@
 <{include "$pubtemp/head.cms"}>
-    <div class="main-panel">
-        <div class="content">
-            <div class="page-inner">
-                <div class="page-header">
-                    <h4 class="page-title"><{$title}></h4>
-                    <ul class="breadcrumbs">
-                        <li class="nav-home">
-                            <a href="./">
-                                <i class="fa fa-home"></i>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="<{$develop}>/">
+                                <i class="fas fa-home"></i>
                             </a>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <a href="<{url=>Link($module)}>"><{$title}></a>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             在线调试
                         </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <{item=>$module,$backitem}>
                         </li>
                     </ul>
@@ -34,7 +28,7 @@
                                 <p class="border-bottom">应用密钥（在「接口-应用密钥」中管理；签名由服务端签发，客户端凭 AppID 领签，一次一用）</p>
                                 <div class="row">
                                     <div class="col-md-5">
-                                        <input type="text" class="form-control input-square" id="utappid" value="<{$appid}>" placeholder="AppID">
+                                        <input type="text" class="form-control" id="utappid" value="<{$appid}>" placeholder="AppID">
                                     </div>
                                 </div>
                             </div>
@@ -45,31 +39,32 @@
                     <div class="col-md-7">
                         <div class="card">
                             <div class="card-body">
-                                <div class="form-group">
+                                <div class="mb-3">
                                     <label for="largeInput"><strong>data-<{$do}></strong></label><br>
                                     <{if $do=="handle"}>
                                         成功返回<code>[{"error":0}]</code>,失败返回<code>[{"error":1}]</code><br>
                                         POST数据:<br>
-                                        action:<input type="text" class="form-control input-square" id="action" value="add"><br>
-                                        table:<input type="text" class="form-control input-square" id="table" value="cms_article"><br>
-                                        where(选填):<input type="text" class="form-control input-square" id="where"><br>
+                                        action:<input type="text" class="form-control" id="action" value="add"><br>
+                                        table:<input type="text" class="form-control" id="table" value="cms_article"><br>
+                                        where(选填,修改/删除时用?占位):<input type="text" class="form-control" id="where"><br>
+                                        param(选填,where中每个?对应的值,多个用半角逗号分隔):<input type="text" class="form-control" id="param" placeholder="如 where 为 id=?,此处填 1"><br>
                                         POST模拟数据字符串:<br>
                                         <textarea class="form-control" id="postdata" rows="5">catid=1&title=test&content=testdata&addtime=2021-01-01 01:01:01</textarea>
                                     <{else if $do=="query"}>
                                         成功返回数据,失败返回<code>[{"error":1}]</code><br>
                                         POST数据:<br>
-                                        table:<input type="text" class="form-control input-square" id="table" value="cms_article"><br>
-                                        field(选填):<input type="text" class="form-control input-square" id="field"><br>
-                                        where(选填):<input type="text" class="form-control input-square" id="where"><br>
-                                        order(选填):<input type="text" class="form-control input-square" id="order" value="addtime desc"><br>
-                                        limit(选填):<input type="text" class="form-control input-square" id="limit"><br>
-                                        lang(选填):<input type="text" class="form-control input-square" id="lang" value="0">
+                                        table:<input type="text" class="form-control" id="table" value="cms_article"><br>
+                                        field(选填):<input type="text" class="form-control" id="field"><br>
+                                        where(选填):<input type="text" class="form-control" id="where"><br>
+                                        order(选填):<input type="text" class="form-control" id="order" value="addtime desc"><br>
+                                        limit(选填):<input type="text" class="form-control" id="limit"><br>
+                                        param(选填,where中每个?对应的值,多个用半角逗号分隔):<input type="text" class="form-control" id="param" placeholder="如 where 为 id=?,此处填 1">
                                     <{else if $do=="lang"}>
                                         成功返回数据,失败返回<code>[{"error":1}]</code><br>
                                         GET数据:<br>
-                                        word(多个参数以半角逗号分隔):<input type="text" class="form-control input-square" id="word" value="goods"><br>
-                                        lang(选填):<input type="text" class="form-control input-square" id="lang" value="zh">
-                                        module(选填):<input type="text" class="form-control input-square" id="module" value="goods">
+                                        word(多个参数以半角逗号分隔):<input type="text" class="form-control" id="word" value="goods"><br>
+                                        lang(选填):<input type="text" class="form-control" id="lang" value="zh">
+                                        module(选填):<input type="text" class="form-control" id="module" value="goods">
                                     <{else if $do=="auth"}>
                                         成功返回数据,失败返回<code>[{"error":1}]</code><br>
                                         使用该接口需要安装小程序模块<br>
@@ -78,8 +73,8 @@
                                         wechat:获取微信用户基础信息<br>
                                         wechat-cryp:获取微信用户敏感信息，如手机号<br>
                                         alipay:获取支付宝用户基础信息
-                                        <input type="text" class="form-control input-square" id="action" value="wechat"><br>
-                                        code(第三方返回令牌)<input type="text" class="form-control input-square" id="code">
+                                        <input type="text" class="form-control" id="action" value="wechat"><br>
+                                        code(第三方返回令牌)<input type="text" class="form-control" id="code">
                                     <{/if}>
                                 </div>
                             </div>
@@ -105,7 +100,7 @@
     // 领签：签名由服务端签发（data-secret?action=sign），客户端只搬运，一次一用
     function fetchSign(appid){
         return $.ajax({
-            url: "<{$appurl}><{url=>Link("ut-api","data-secret","","front")}>&action=sign",
+            url: "<{$appurl}>/?m=ut-api&p=data-secret&action=sign",
             type: "post",
             data: "",
             contentType: "application/x-www-form-urlencoded",
@@ -132,15 +127,18 @@
             var action=$("#action").val();
             var table=$("#table").val();
             var where=$("#where").val();
-            jsonstr="action="+action+"&table="+table+"&where="+where;
+            var param=$("#param").length>0 ? $("#param").val() : "";
+            var paramarr=param.split(",").map(function(v){return v.trim();}).filter(function(v){return v!=="";});
+            jsonstr="action="+action+"&table="+table+"&where="+where+"&param="+encodeURIComponent(JSON.stringify(paramarr));
         <{else if $do=="query"}>
             var table=$("#table").val();
             var field=$("#field").val();
             var where=$("#where").val();
             var order=$("#order").val();
             var limit=$("#limit").val();
-            var lang=$("#lang").val();
-            jsonstr="table="+table+"&field="+field+"&where="+where+"&order="+order+"&limit="+limit+"&lang="+lang;
+            var param=$("#param").length>0 ? $("#param").val() : "";
+            var paramarr=param.split(",").map(function(v){return v.trim();}).filter(function(v){return v!=="";});
+            jsonstr="table="+table+"&field="+field+"&where="+where+"&order="+order+"&limit="+limit+"&param="+encodeURIComponent(JSON.stringify(paramarr));
         <{else if $do=="lang"}>
             var word=$("#word").val();
             var module=$("#module").val();
@@ -151,7 +149,7 @@
             var code=$("#code").val();
             jsonstr="action="+action+"&code="+code;
         <{/if}>
-        var posturl="<{$appurl}><{url=>Link("ut-api","data-".$do,"","front")}>";
+        var posturl="<{$appurl}>/?m=ut-api&p=data-<{$do}>";
         var send=function(h,secret){
             $.ajax({
                 url: posturl,
@@ -165,8 +163,8 @@
                 contentType: "application/x-www-form-urlencoded",
                 async:false,
                 beforeSend: function(XMLHttpRequest){
+                    XMLHttpRequest.setRequestHeader("appid",appid);
                     if(h){
-                        XMLHttpRequest.setRequestHeader("appid",appid);
                         XMLHttpRequest.setRequestHeader("time",h.time);
                         XMLHttpRequest.setRequestHeader("nonce",h.nonce);
                         XMLHttpRequest.setRequestHeader("sign",h.sign);
@@ -187,7 +185,7 @@
         }
         <{if $do=="handle"}>
         $.ajax({
-            url: "<{$appurl}><{url=>Link("ut-api","data-secret","","front")}>",
+            url: "<{$appurl}>/?m=ut-api&p=data-secret",
             type: "post",
             data: "",
             contentType: "application/x-www-form-urlencoded",

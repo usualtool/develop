@@ -1,5 +1,6 @@
             </div>
         </div>
     </div>
+<script src="<{$appurl}>/assets/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

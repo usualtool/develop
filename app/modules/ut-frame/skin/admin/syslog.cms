@@ -1,7 +1,7 @@
 <{include "head.cms"}>
-    <div class="main-panel">
-        <div class="content">
-            <div class="page-inner">
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
                 <div class="row">
                     <div class="col-md-12">
                         <div class="card">
@@ -11,6 +11,7 @@
                                 </div>
                             </div>
                             <div class="card-body">
+                                <div class="table-responsive" id="ut-auto">
                                 <table class="table">
                                     <tr class="bg-light">
                                         <td width="20%"><b>日期</b></td>
@@ -18,11 +19,12 @@
                                     </tr>
                                     <{loop=>$log_error $rows}>
                                         <tr>
-                                            <td><{$rows->time}></td>
+                                            <td class="text-nowrap"><{$rows->time}></td>
                                             <td><{$rows->content}></td>
                                         </tr>
                                     <{/loop}>
                                 </table>
+                                </div>
                                 <{page=>total,curpage,listnum,pagelink}>
                             </div>
                         </div>

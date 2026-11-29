@@ -1,28 +1,22 @@
 <{include "$pubtemp/head.cms"}>
-    <div class="main-panel">
-        <div class="content">
-            <div class="page-inner">
-                <div class="page-header">
-                    <h4 class="page-title"><{$title}></h4>
-                    <ul class="breadcrumbs">
-                        <li class="nav-home">
-                            <a href="./">
-                                <i class="fa fa-home"></i>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="<{$develop}>/">
+                                <i class="fas fa-home"></i>
                             </a>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <a href="<{url=>Link("ut-power","admin")}>">管理员</a>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             创建/编辑管理员
                         </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <{item=>$module,$backitem}>
                         </li>
                     </ul>
@@ -31,34 +25,38 @@
                     <{if empty($id)}>
                         <div class="card-body">
                             <form action="<{url=>Link("ut-power","admin","do=add")}>" method="post" name="form">
-                            <div class="form-check">
-                                <label>角色</label><br>
-                                <{loop=>$role $row}>
-                                <label class="form-radio-label">
-                                    <input class="form-radio-input" type="radio" name="roleid" value="<{$row->id}>">
-                                    <span class="form-radio-sign"><{$row->role}></span>
-                                </label>
-                                <{/loop}>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">账户</label>
+                                    <input type="text" class="form-control" name="username" placeholder="登录账户">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label d-block">角色</label>
+                                    <{loop=>$role $row}>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="roleid" value="<{$row->id}>" id="role_<{$row->id}>">
+                                        <label class="form-check-label" for="role_<{$row->id}>"><{$row->role}></label>
+                                    </div>
+                                    <{/loop}>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">密码</label>
+                                    <input type="password" class="form-control" name="password" placeholder="登录密码" readonly onfocus="this.removeAttribute('readonly');" autocomplete="off">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">确认密码</label>
+                                    <input type="password" class="form-control" name="passwords" placeholder="再次输入密码" readonly onfocus="this.removeAttribute('readonly');" autocomplete="off">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">头像</label>
+                                    <div class="input-group">
+                                        <input type="file" class="form-control" id="file">
+                                        <button type="button" class="btn btn-warning" onclick="upload('file','avatar','','<{url=>Link("ut-frame","upload")}>')">上传</button>
+                                    </div>
+                                    <input type="text" class="form-control mt-2" name="avatar" id="avatar" placeholder="头像地址（上传后自动填入）">
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <label for="disableinput">账户</label>
-                                <input type="text" class="form-control" name="username">
-                            </div>
-                            <div class="form-group">
-                                <label for="disableinput">密码</label>
-                                <input type="password" class="form-control" name="password">
-                            </div>
-                            <div class="form-group">
-                                <label for="disableinput">确认密码</label>
-                                <input type="password" class="form-control" name="passwords">
-                            </div>
-                            <div class="form-group">
-                                <label for="avatar">头像</label>
-                                <input type="file" class="form-control-file" id="file">
-                                <input type="text" class="form-control mt-2" name="avatar" id="avatar">
-                                <input type="button" value="上传" onclick="upload('file','avatar','','<{url=>Link("ut-frame","upload")}>')" class="btn btn-warning mt-2">
-                            </div>
-                            <div class="form-group">
+                            <div class="text-end mt-3">
                                 <button class="btn btn-info">创建</button>
                             </div>
                             </form>
@@ -69,36 +67,43 @@
                             <{loop=>$data $rows}>
                                 <input type="hidden" name="id" value="<{$rows->id}>">
                                 <input type="hidden" name="username" value="<{$rows->username}>">
-                                <div class="form-group">
-                                    <label for="disableinput">账户:</label>
-                                    <{$rows->username}>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">账户</label>
+                                    <div class="form-control-plaintext fw-bold"><{$rows->username}></div>
                                 </div>
-                                <div class="form-check">
-                                    <label>角色</label><br>
+                                <div class="col-md-6">
+                                    <label class="form-label d-block">角色</label>
                                     <{loop=>$role $row}>
-                                    <label class="form-radio-label">
-                                        <input class="form-radio-input" type="radio" name="roleid" value="<{$row->id}>" <{if $rows["roleid"]==$row["id"]}>checked<{/if}>>
-                                        <span class="form-radio-sign"><{$row->role}></span>
-                                    </label>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="roleid" value="<{$row->id}>" <{if $rows["roleid"]==$row["id"]}>checked<{/if}> id="rolex_<{$row->id}>">
+                                        <label class="form-check-label" for="rolex_<{$row->id}>"><{$row->role}></label>
+                                    </div>
                                     <{/loop}>
                                 </div>
-                                <div class="form-group">
-                                    <label for="disableinput">密码</label>
-                                    <input type="password" class="form-control" name="password">
+                                <div class="col-md-6">
+                                    <label class="form-label">密码</label>
+                                    <input type="password" class="form-control" name="password" placeholder="不修改请留空" readonly onfocus="this.removeAttribute('readonly');" autocomplete="off">
                                 </div>
-                                <div class="form-group">
-                                    <label for="disableinput">确认密码</label>
-                                    <input type="password" class="form-control" name="passwords">
+                                <div class="col-md-6">
+                                    <label class="form-label">确认密码</label>
+                                    <input type="password" class="form-control" name="passwords" placeholder="不修改请留空" readonly onfocus="this.removeAttribute('readonly');" autocomplete="off">
                                 </div>
-                                <div class="form-group">
-                                    <label for="avatar">头像</label>
-                                    <input type="file" class="form-control-file" id="file">
-                                    <input type="text" class="form-control mt-2" name="avatar" id="avatar" value="<{$rows->avatar}>">
-                                    <input type="button" value="上传" onclick="upload('file','avatar','','<{url=>Link("ut-frame","upload")}>')" class="btn btn-warning mt-2">
+                                <div class="col-12">
+                                    <label class="form-label">头像</label>
+                                    <div class="input-group">
+                                        <input type="file" class="form-control" id="file">
+                                        <button type="button" class="btn btn-warning" onclick="upload('file','avatar','','<{url=>Link("ut-frame","upload")}>')">上传</button>
+                                    </div>
+                                    <div class="input-group mt-2">
+                                        <input type="text" class="form-control" name="avatar" id="avatar" value="<{$rows->avatar}>">
+                                        <span class="input-group-text"><img src="<{$rows->avatar}>" class="rounded-circle border" width="24" height="24" alt=""></span>
+                                    </div>
                                 </div>
-                                <div class="form-group">
-                                    <button class="btn btn-info">编辑</button>
-                                </div>
+                            </div>
+                            <div class="text-end mt-3">
+                                <button class="btn btn-info">编辑</button>
+                            </div>
                             <{/loop}>
                             </form>
                         </div>

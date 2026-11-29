@@ -1,15 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh">
 <head>
     <title><{$appname}></title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="<{$appurl}>/assets/css/bootstrap.min.css" rel="stylesheet">
     <link href="<{$appurl}>/assets/css/fontawesome.min.css" rel="stylesheet">
-    <link href="<{$appurl}>/assets/css/default.css" rel="stylesheet">
-    <script src="<{$appurl}>/assets/js/jquery.min.js"></script>
-    <script src="<{$appurl}>/assets/js/popper.min.js"></script>
-    <script src="<{$appurl}>/assets/js/bootstrap.min.js"></script>
+    <link href="<{$appurl}>/assets/css/style.css?v=11" rel="stylesheet">
 </head>
 <body>
 <section class="ut-hero">
@@ -18,7 +15,7 @@
         <h1>可视包开发<br><span>像搭积木一样简单</span></h1>
         <div class="ut-hero-line"></div>
         <p class="ut-hero-sub">
-            <span class="mr-2">简约而不平凡</span>
+            <span class="me-2">简约而不平凡</span>
             梦想在此启航
         </p>
     </div>

@@ -1,28 +1,22 @@
 <{include "$pubtemp/head.cms"}> 
-    <div class="main-panel">
-        <div class="content">
-            <div class="page-inner">
-                <div class="page-header">
-                    <h4 class="page-title"><{$title}></h4>
-                    <ul class="breadcrumbs">
-                        <li class="nav-home">
-                            <a href="./">
-                                <i class="fa fa-home"></i>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="<{$develop}>/">
+                                <i class="fas fa-home"></i>
                             </a>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <a href="<{url=>Link($module)}>"><{$title}></a>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             应用管理
                         </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <{item=>$module,$backitem}>
                         </li>
                     </ul>
@@ -30,13 +24,13 @@
                 <div class="card">
                     <div class="card-header">
                         <div class="d-flex align-items-center">
-                            <h4 class="card-title">应用列表</h4>
+                            <div class="card-title">应用列表</div>
                         </div>
                     </div>
                     <div class="card-body">
                     <form name="action" method="get" action="<{url=>Link($module)}>">
                         <div class="table-responsive" id="ut-auto">
-                            <table class="display table table-striped table-hover">
+                            <table class="table table-striped table-hover">
                                 <thead>
                                     <tr class="bg-light">
                                         <th>用户ID</th>
@@ -62,7 +56,7 @@
                             </table>
                         </div>
                         <div class="row mb-2">
-                            <div class="col-sm-12 right">
+                            <div class="col-sm-12 text-end">
                                 <{page=>total,curpage,listnum,pagelink}>
                             </div>
                         </div>

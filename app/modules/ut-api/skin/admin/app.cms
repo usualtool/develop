@@ -1,28 +1,22 @@
 <{include "$pubtemp/head.cms"}>
-    <div class="main-panel">
-        <div class="content">
-            <div class="page-inner">
-                <div class="page-header">
-                    <h4 class="page-title"><{$title}></h4>
-                    <ul class="breadcrumbs">
-                        <li class="nav-home">
-                            <a href="./">
-                                <i class="fa fa-home"></i>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="<{$develop}>/">
+                                <i class="fas fa-home"></i>
                             </a>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <a href="<{url=>Link($module)}>"><{$title}></a>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             应用密钥
                         </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <{item=>$module,$backitem}>
                         </li>
                     </ul>
@@ -32,9 +26,9 @@
                         <div class="card">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-center border-bottom mb-3 pb-2">
-                                    <button type="button" class="btn btn-primary text-nowrap" data-toggle="modal" data-target="#utAddApp">添加应用密钥</button>
+                                    <button type="button" class="btn btn-primary text-nowrap" data-bs-toggle="modal" data-bs-target="#utAddApp">添加应用密钥</button>
                                 </div>
-                                <div class="table-responsive">
+                                <div class="table-responsive" id="ut-auto">
                                     <table class="table table-striped table-hover">
                                         <thead>
                                             <tr>
@@ -43,19 +37,18 @@
                                                 <th>绑定IP</th>
                                                 <th>领签限流/分</th>
                                                 <th>备注</th>
-                                                <th>创建时间</th>
                                                 <th>操作</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <{if empty($datalist)}>
                                             <tr>
-                                                <td colspan="8">暂无应用</td>
+                                                <td colspan="6">暂无应用</td>
                                             </tr>
                                             <{/if}>
                                             <{loop=>$datalist $rows}>
                                             <tr>
-                                                <td class="text-nowrap"><{$rows["appid"]}><br/><{$rows["appsecret"]}></td>
+                                                <td class="text-nowrap"><{$rows["appid"]}><br/><{php=>echo usualtool\Lib\Inc::CutSubstr(return=>$rows["appsecret"],0,20);}>...<button type="button" class="btn btn-link btn-sm p-0 ms-1 ut-copy" data-secret="<{$rows["appsecret"]}>"><i class="fas fa-copy"></i></button><br/><span class="text-muted small"><{$rows["addtime"]}></span></td>
                                                 <td>
                                                     <select name="status" class="form-control form-control-sm ut-status" style="min-width:90px;">
                                                         <option value="1" <{if $rows["status"]==1}>selected<{/if}>>启用</option>
@@ -65,7 +58,6 @@
                                                 <td><input type="text" class="form-control form-control-sm ut-bindip" value="<{$rows["bindip"]}>" style="min-width:110px;"></td>
                                                 <td><input type="number" min="1" max="600" class="form-control form-control-sm ut-signlimit" value="<{$rows["signlimit"]}>" style="min-width:90px;"></td>
                                                 <td><input type="text" class="form-control form-control-sm ut-remark" value="<{$rows["remark"]}>" style="min-width:110px;"></td>
-                                                <td class="text-nowrap"><{$rows["addtime"]}></td>
                                                 <td class="text-nowrap">
                                                     <button type="button" class="btn btn-primary btn-sm ut-mon mb-2" data-id="<{$rows["id"]}>">保存</button>
                                                     <br/><a class="btn btn-warning btn-sm mb-2" href="<{url=>Link($module,"app","do=regen&id=".$rows["id"])}>" onclick="return confirm('重置后旧 AppSecret 立即失效，确定重置？');">重置</a>
@@ -89,26 +81,26 @@
     <div class="modal-content">
       <div class="modal-header">
         <h4 class="modal-title">添加应用</h4>
-        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
       </div>
       <form method="post" action="<{url=>Link($module,"app","do=add")}>" name="form">
       <div class="modal-body">
-        <div class="form-group">
+        <div class="mb-3">
             <label>AppID（字母数字_-，如小程序 appid 或站点域名）</label>
             <input type="text" class="form-control" name="appid" required>
         </div>
-        <div class="form-group">
+        <div class="mb-3">
             <label>领签限流（次/分钟，1-600）</label>
             <input type="number" class="form-control" name="signlimit" value="60" min="1" max="600">
         </div>
-        <div class="form-group">
+        <div class="mb-3">
             <label>备注</label>
             <input type="text" class="form-control" name="remark">
         </div>
         <p class="mb-0 text-muted">添加后自动生成 48 位 AppSecret。AppSecret 仅存于服务端用于签发签名与写票据，不进入任何客户端；客户端凭 appid 领签调用。</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
         <button type="submit" class="btn btn-primary">添加</button>
       </div>
       </form>
@@ -127,6 +119,22 @@ $(function(){
         f.append($('<input type="hidden" name="remark">').val(tr.find(".ut-remark").val()));
         $("body").append(f);
         f.submit();
+    });
+    $(document).on("click",".ut-copy",function(){
+        var secret=$(this).data("secret"),done=function(){
+            Swal.fire({toast:true,position:"top",icon:"success",title:"AppSecret 已复制",showConfirmButton:false,timer:1500});
+        };
+        if(navigator.clipboard&&window.isSecureContext){
+            navigator.clipboard.writeText(secret).then(done).fail(function(){fallback(secret,done);});
+        }else{
+            fallback(secret,done);
+        }
+        function fallback(text,cb){
+            var ta=$("<textarea>").val(text).css({position:"fixed",opacity:0}).appendTo("body");
+            ta[0].select();
+            try{document.execCommand("copy");cb();}catch(e){}
+            ta.remove();
+        }
     });
 });
 </script>

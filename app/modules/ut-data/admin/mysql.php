@@ -11,7 +11,11 @@ class Mysql{
         if($do=="mysql-sql"){
             $sql=$_POST['sql'] ?? "";
             $res=Data::RunSql($sql);
-            echo 1;
+            if($res){
+                echo json_encode(array("error"=>0));
+            }else{
+                echo json_encode(array("error"=>1,"msg"=>"SQL执行失败,请检查语句是否合法或字段约束(详见服务器日志)"));
+            }
         }
         if($do=="mysql-edit"){
             $table=$_POST["u_table"] ?? "";

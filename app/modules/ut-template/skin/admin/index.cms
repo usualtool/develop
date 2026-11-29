@@ -1,22 +1,19 @@
 <{include "$pubtemp/head.cms"}>
-    <div class="main-panel">
-        <div class="content">
-            <div class="page-inner">
-                <div class="page-header">
-                    <h4 class="page-title"><{$title}></h4>
-                    <ul class="breadcrumbs">
-                        <li class="nav-home">
-                            <a href="./">
-                                <i class="fa fa-home"></i>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="<{$develop}>/">
+                                <i class="fas fa-home"></i>
                             </a>
                         </li>
-                        <li class="separator">
-                            <i class="fa fa-angle-double-right"></i>
-                        </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             模板管理器
                         </li>
-                        <li class="nav-item">
+                        <li class="breadcrumb-item">
                             <{item=>$module,$backitem}>
                         </li>
                     </ul>
@@ -36,12 +33,12 @@
                                 <div class="card-title">前端模板</div>
                             </div>
                             <div class="card-body">
-                                <ol class="activity-feed">
+                                <ol class="list-unstyled">
                                 <{loop=>$front $key->$val}> 
-                                <li class="feed-item feed-item-warning">
-                                    <time class="date"><{$key}></time>
+                                <li class="mb-2 small text-muted text-warning">
+                                    <time class="small text-muted"><{$key}></time>
                                     <{loop=>$val $v}>
-                                        <span class="text"><a href="<{php=>echo usualtool\Lib\Route::Link("ut-template","template_view","d=".return=>$key."|skin|front|".str_replace(".cms","_cms",return=>$v));}>"><{$v}></a></span>
+                                        <span class=""><a href="<{php=>echo usualtool\Lib\Route::Link("ut-template","template_view","d=".return=>$key."|skin|front|".str_replace(".cms","_cms",return=>$v));}>"><{$v}></a></span>
                                     <{/loop}>
                                 </li>
                                 <{/loop}>
@@ -55,12 +52,12 @@
                                 <div class="card-title">后端模板</div>
                             </div>
                             <div class="card-body">
-                                <ol class="activity-feed">
+                                <ol class="list-unstyled">
                                 <{loop=>$admin $key->$val}> 
-                                <li class="feed-item feed-item-warning">
-                                    <time class="date"><{$key}></time>
+                                <li class="mb-2 small text-muted text-warning">
+                                    <time class="small text-muted"><{$key}></time>
                                     <{loop=>$val $v}>
-                                        <span class="text"><a href="<{php=>echo usualtool\Lib\Route::Link("ut-template","template_view","d=".return=>$key."|skin|admin|".str_replace(".cms","_cms",return=>$v));}>"><{$v}></a></span>
+                                        <span class=""><a href="<{php=>echo usualtool\Lib\Route::Link("ut-template","template_view","d=".return=>$key."|skin|admin|".str_replace(".cms","_cms",return=>$v));}>"><{$v}></a></span>
                                     <{/loop}>
                                 </li>
                                 <{/loop}>
@@ -69,38 +66,29 @@
                         </div>
                     </div>
                 <{else if $do=="template"}>
-                    <div class="col-md-12">
-                        <div class="card">
-                            <div class="card-header">
-                                <div class="card-title">模板工程列表</div>
-                            </div>
+                    <{loop=>$tempdata $rows}>
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="card h-100">
                             <div class="card-body">
-                                <ol class="activity-feed">
-                                <{loop=>$tempdata $rows}> 
-                                <li class="feed-item feed-item-warning">
-                                    <time class="date"></time>
-                                    <span class="text">
-                                    /app/template/<{$rows->tid}><br/>
-                                    <{$rows->title}>(<{$rows->lang}>)<br/>
-                                    <font class="mr-2">
+                                <h6 class="card-title h6 mb-0 text-break"><{$rows->title}></h6>
+                                <p class="text-muted small mb-1">/app/template/<{$rows->tid}></p>
+                                <p class="text-muted small mb-1"><{$rows->lang}></p>
+                                <p class="small mb-0">
                                     <{if $rows["makefront"]==0}>
                                     <a href="<{url=>Link("ut-template","index","do=front&tempid=".$rows["tid"])}>">设为前端</a>
                                     <{else}>
-                                    <a href="<{url=>Link("ut-template","index","do=unfront&tempid=".$rows["tid"])}>" style="color:red;">取消前端</a>
-                                    <{/if}></font> | 
-                                    <font class="mr-2">
+                                    <a href="<{url=>Link("ut-template","index","do=unfront&tempid=".$rows["tid"])}>" class="link-danger">取消前端</a>
+                                    <{/if}> |
                                     <{if $rows["makeadmin"]==0}>
                                     <a href="<{url=>Link("ut-template","index","do=admin&tempid=".$rows["tid"])}>">设为后端</a>
                                     <{else}>
-                                    <a href="<{url=>Link("ut-template","index","do=unadmin&tempid=".$rows["tid"])}>" style="color:red;">取消后端</a>
-                                    <{/if}></font>
-                                    </span>
-                                </li>
-                                <{/loop}>
-                                </ol>
+                                    <a href="<{url=>Link("ut-template","index","do=unadmin&tempid=".$rows["tid"])}>" class="link-danger">取消后端</a>
+                                    <{/if}>
+                                </p>
                             </div>
                         </div>
                     </div>
+                    <{/loop}>
                 <{/if}>
                 </div>
             </div>

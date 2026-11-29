@@ -1,50 +1,52 @@
 <!DOCTYPE html>
 <html lang="zh">
 <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>UT Develop</title>
-    <meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
-    <link rel="stylesheet" href="<{$appurl}>/assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="<{$appurl}>/assets/css/buttons.min.css"/>
-    <link rel="stylesheet" href="<{$appurl}>/assets/css/fontawesome.min.css">
-    <link rel="stylesheet" href="<{$appurl}>/assets/css/style.css">
-    <script src="<{$appurl}>/assets/js/jquery.min.js"></script>
-    <script src="<{$appurl}>/assets/js/popper.min.js"></script>
-    <script src="<{$appurl}>/assets/js/bootstrap.min.js"></script>
+    <link href="<{$appurl}>/assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="<{$appurl}>/assets/css/fontawesome.min.css" rel="stylesheet">
+    <link href="<{$appurl}>/assets/css/style.css?v=11" rel="stylesheet">
 </head>
-<body class="login">
-    <form action="<{url=>Link("ut-frame","login","do=login")}>" method="post">
-    <div class="wrapper wrapper-login">
-        <div class="container container-login animated fadeIn">
-            <h3 class="text-center">UT可视化管理</h3>
-            <div class="login-form">
-                <div class="form-group">
-                    <label for="username" class="placeholder"><b>账户</b></label>
-                    <input id="username" name="username" type="text" class="form-control">
-                </div>
-                <div class="form-group">
-                    <label for="password" class="placeholder"><b>密码</b></label>
-                    <div class="position-relative">
-                        <input id="password" name="password" type="password" class="form-control">
-                        <div class="show-password">
-                            <i class="flaticon-interface"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="form-group form-horizontal">
-                    <label for="code" class="control-label"><img onclick='this.src=this.src+((this.src.indexOf("?")>-1)?"&":"?")+Math.random()' src="<{url=>Link("ut-frame","captcha")}>"></label>
-                    <input id="code" name="code" type="text" class="form-control">
-                </div>
-                <div class="form-group">
-                    <div class="position-relative">
-                        <button class="btn btn-primary col-md-5 mt-3 mt-sm-0 fw-bold">登 录</button>
+<body class="bg-light">
+    <div class="container">
+        <div class="row justify-content-center min-vh-100 align-items-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="h4 text-center mb-4">UT可视化管理</h3>
+                        <form action="<{url=>Link("ut-frame","login","do=login")}>" method="post">
+                            <div class="mb-3">
+                                <label for="username" class="form-label fw-bold">账户</label>
+                                <input id="username" name="username" type="text" class="form-control" autocomplete="username" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label fw-bold">密码</label>
+                                <div class="position-relative">
+                                    <input id="password" name="password" type="password" class="form-control" autocomplete="current-password" required>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary position-absolute top-50 end-0 translate-middle-y me-1 border-0" id="showPassword" aria-label="显示密码"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="code" class="form-label fw-bold">验证码</label>
+                                <div class="input-group">
+                                    <input id="code" name="code" type="text" class="form-control" required>
+                                    <span class="input-group-text bg-white p-1" role="button" title="看不清？点击刷新验证码"><img onclick='this.src=this.src+((this.src.indexOf("?")>-1)?"&":"?")+Math.random()' src="<{url=>Link("ut-frame","captcha")}>" alt="验证码" class="rounded"></span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary px-4">登 录</button>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    </form>
-    <script src="<{$appurl}>/assets/js/plugin/jquery-ui/jquery.ui.min.js"></script>
-    <script src="<{$appurl}>/assets/js/jquery.ready.js"></script>
+    <script>
+    document.getElementById("showPassword").addEventListener("click",function(){
+        var input=document.getElementById("password");
+        input.type=input.type==="password"?"text":"password";
+        this.querySelector("i").className=input.type==="password"?"fas fa-eye":"fas fa-eye-slash";
+    });
+    </script>
 </body>
 </html>

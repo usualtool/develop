@@ -1,0 +1,21 @@
+Copyright 2018 Huang Hui.
+所有协议文档以官方渠道最新发布版本为准。
+All agreement documents shall be subject to the latest release through official channels.
+您需要明确，UT可视包（开发后端）对非营利性目的（包括但不限于个人学习、技术研究、教学培训、公益项目等）免费使用，无需另行取得授权。
+You need to be clear that the UT visual package (development backend) is free of charge for non-profit purposes (including but not limited to personal learning, technical research, teaching and training, and public welfare projects), without additional authorization.
+您需要明确，将UT可视包用于营利性目的（包括但不限于商业经营活动、为客户提供付费服务、集成到收费产品中进行销售或分发等），必须事先取得可视包著作权人颁发的商业授权；未经商业授权而用于营利性目的，视为侵犯可视包原始著作权人的相应权利，著作权人保留依法追究其法律责任的权利。
+You need to be clear that using the UT visual package for profit-making purposes (including but not limited to commercial operations, providing paid services to customers, or integrating and selling/distributing it in charged products) requires prior commercial authorization issued by the copyright owner of the visual package. Using it for profit without such authorization shall be deemed as infringing the corresponding rights of the original copyright owner, who reserves the right to pursue legal liability in accordance with the law.
+商业授权的具体形式、范围及费用由可视包著作权人另行制定，以官方渠道公示为准；商业授权不影响您依据本协议享有的其他条款约定。
+The specific form, scope and cost of commercial authorization shall be formulated separately by the copyright owner of the visual package, subject to the official announcement. Commercial authorization does not affect other terms agreed in this agreement.
+可视包中安装或包含的第三方模块、插件、模板、类库及其他资源，其知识产权归原权利人所有；您在使用时应遵循其原始协议（包括但不限于 MIT、Apache 2.0、GPL 等）进行署名或使用，若需将第三方资源用于营利性目的，请自行确认并遵守其协议条款，可视包著作权人对此不承担责任。
+The third-party modules, plug-ins, templates, libraries and other resources installed or included in the visual package, the intellectual property rights belong to the original rights holders. When using them, you should follow their original agreements (including but not limited to MIT, Apache 2.0, GPL, etc.) for signature or use. If you need to use third-party resources for profit-making purposes, please confirm and comply with their agreement terms by yourself, and the copyright owner of the visual package will not be responsible for this.
+UT可视包若包含第三方资源，在发布时可能进行了简化，但您在使用时，请务必遵循其要求进行署名或使用。
+If the UT visual package contains third-party resources, it may be simplified at the time of release, but when you use it, be sure to follow its requirements for signature or use.
+您在使用UT可视包（包括非营利性目的与经商业授权的营利性目的）时，必须保留可视包内源代码、配置文件、页面模板及文档中的原始版权标识、许可声明与著作权人署名信息，不得删除、修改、遮蔽或以任何方式使其不可见。​
+When using the UT visual package (for both non-profit purposes and profit-making purposes under commercial authorization), you must retain the original copyright notices, license statements and attribution information of the copyright owner in the source code, configuration files, page templates and documents of the visual package, and shall not delete, modify, conceal or make them invisible in any way.
+您自愿使用UT可视包，必须了解可能存在的风险，需要明确可视包著作权人与开源参与者不对任何使用UT可视包的行为或目的提供任何明确的或隐含的赔偿或担保。
+If you voluntarily use the UT visual package, you must understand the possible risks and make it clear that the copyright owner of the visual package and open source participants will not provide any explicit or implicit compensation or guarantee for any behavior or purpose of using the UT visual package.
+安装或使用UT可视包即表明您已经明确理解并同意本协议，包括在您所在国的法律法规所允许的范围内合法使用UT可视包，并且独立承担所有法律责任及义务。
+Installing or using the UT visual package indicates that you have a clear understanding and consent to this agreement, including using the UT visual package legally within the scope of your country's laws and regulations, and independently assuming all legal responsibilities and obligations.
+本协议的最终解释权归UT可视包著作权人所有。
+The final interpretation right of this agreement belongs to the copyright owner of the UT visual package.

@@ -1,38 +1,36 @@
 <{include "head.cms"}>
-    <div class="main-panel">
-        <div class="content">
-            <div class="page-inner">
-                <div class="page-header">
-                    <h4 class="card-title">服务器信息</h4>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="card-title">服务器信息</div>
                 </div>
                 <div class="row">
                     <{loop=>$sysinfo $key->$val}>
                     <{if $key=="OS" || $key=="SERVER" || $key=="PHP" || $key=="DISK_USED"}>
-                    <div class="col-sm-6 col-md-3">
-                        <div class="card card-stats card-round">
-                            <div class="card-body ">
+                    <div class="col-sm-6 col-md-3 mb-3 mb-sm-0">
+                        <div class="card h-100">
+                            <div class="card-body">
                                 <div class="row align-items-center">
-                                    <div class="col-icon">
+                                    <div class="col-auto">
                                         <{if $key=="OS"}>
-                                        <div class="icon-big text-center icon-primary bubble-shadow-small">
+                                        <div class="fs-1 text-center text-primary">
                                             <i class="fas fa-desktop"></i>
                                         <{elseif $key=="SERVER"}>
-                                        <div class="icon-big text-center icon-info bubble-shadow-small">
-                                            <i class="fa fa-server"></i>
+                                        <div class="fs-1 text-center text-info">
+                                            <i class="fas fa-server"></i>
                                         <{elseif $key=="PHP"}>
-                                        <div class="icon-big text-center icon-success bubble-shadow-small">
+                                        <div class="fs-1 text-center text-success">
                                             <i class="fas fa-code"></i>
                                         <{elseif $key=="DISK_USED"}>
-                                        <div class="icon-big text-center icon-secondary bubble-shadow-small">
+                                        <div class="fs-1 text-center text-secondary">
                                             <i class="far fa-chart-bar"></i>
                                         <{/if}>
                                         </div>
                                     </div>
-                                    <div class="col col-stats ml-3 ml-sm-0">
-                                        <div class="numbers">
-                                            <p class="card-category"><{$key}></p>
-                                            <h4 class="card-title"><{$val}></h4>
-                                        </div>
+                                    <div class="col overflow-hidden">
+                                        <p class="text-muted small mb-1"><{$key}></p>
+                                        <h6 class="card-title h6 mb-0 text-break"><{$val}></h6>
                                     </div>
                                 </div>
                             </div>
@@ -41,34 +39,34 @@
                     <{/if}>
                     <{/loop}>
                 </div>
-                <div class="row">
+                <div class="row mt-3">
                     <div class="col-md-6">
-                        <div class="card">
+                        <div class="card h-100 d-flex flex-column">
                             <div class="card-header">
-                                <div class="card-title"><i class="fas fa-redo-alt"></i> 更新日志<span style="float:right;"><a href="<{url=>Link("ut-frame","update")}>" class="text-info" style="font-size:14px;">在线更新</a></span></div>
+                                <div class="d-flex justify-content-between align-items-center w-100">
+                                    <div class="card-title"><i class="fas fa-robot"></i> AI 工作台</div>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="aiClear"><i class="fas fa-broom me-1"></i>清空</button>
+                                </div>
                             </div>
-                            <div class="card-body">
-                                <ol class="activity-feed">
-                                    <{loop=>$updatelog $rows}>
-                                    <li class="feed-item feed-item-secondary">
-                                        <time class="date" datetime="<{$rows->updateid}>"><{$rows->updatetime}></time>
-                                        <span class="text">已经更新 
-                                        <a target="_blank" href="<{$update}>/<{$rows->updateid}>.zip"><{$rows->updateid}></a> 升级包</span>
-                                    </li>    
-                                    <{/loop}>
-                                </ol>
+                            <div id="aiMsgs" class="card-body p-3 overflow-auto flex-grow-1"><div id="aiGreet" class="d-flex mb-2 justify-content-start"><div class="bg-light text-body rounded-3 px-3 py-2 small ai-bubble">你好，我是 AI 工作台助手，有什么可以帮你？</div></div></div>
+                            <div class="card-footer bg-white">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="aiInput" maxlength="4000">
+                                    <button type="button" class="btn btn-primary" id="aiSend" data-aiurl="<{url=>Link("ut-frame","chat")}>" onclick="aiChat(this.dataset.aiurl)"><i class="fas fa-paper-plane me-1"></i>发送</button>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="card">
+                        <div class="card h-100 d-flex flex-column">
                             <div class="card-header">
-                                <div class="card-head-row">
+                                <div class="d-flex justify-content-between align-items-center w-100">
                                     <div class="card-title"><i class="fas fa-calendar-check"></i> 登录记录</div>
                                 </div>
                             </div>
-                            <div class="card-body">
-                                <table class="table table-hover">
+                            <div class="card-body d-flex flex-column p-0">
+                                <div class="flex-grow-1 overflow-auto px-3 py-3" id="ut-loginlog">
+                                <table class="table table-hover mb-0 h-100">
                                     <thead>
                                         <tr>
                                             <th scope="col">ID</th>
@@ -88,6 +86,7 @@
                                         <{/loop}>
                                     </tbody>
                                 </table>
+                                </div>
                             </div>
                         </div>
                     </div>
