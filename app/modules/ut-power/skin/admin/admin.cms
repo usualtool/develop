@@ -51,7 +51,7 @@
                                     <label class="form-label">头像</label>
                                     <div class="input-group">
                                         <input type="file" class="form-control" id="file">
-                                        <button type="button" class="btn btn-warning" onclick="upload('file','avatar','','<{url=>Link("ut-frame","upload")}>')">上传</button>
+                                        <button type="button" class="btn btn-warning" onclick="ut_upload('file','avatar','','<{url=>Link("ut-frame","upload")}>')">上传</button>
                                     </div>
                                     <input type="text" class="form-control mt-2" name="avatar" id="avatar" placeholder="头像地址（上传后自动填入）">
                                 </div>
@@ -93,7 +93,7 @@
                                     <label class="form-label">头像</label>
                                     <div class="input-group">
                                         <input type="file" class="form-control" id="file">
-                                        <button type="button" class="btn btn-warning" onclick="upload('file','avatar','','<{url=>Link("ut-frame","upload")}>')">上传</button>
+                                        <button type="button" class="btn btn-warning" onclick="ut_upload('file','avatar','','<{url=>Link("ut-frame","upload")}>')">上传</button>
                                     </div>
                                     <div class="input-group mt-2">
                                         <input type="text" class="form-control" name="avatar" id="avatar" value="<{$rows->avatar}>">

@@ -7,7 +7,8 @@
     <link href="<{$appurl}>/assets/css/bootstrap.min.css" rel="stylesheet">
     <link href="<{$appurl}>/assets/css/fontawesome.min.css" rel="stylesheet">
     <link href="<{$appurl}>/assets/css/sweetalert2.min.css" rel="stylesheet">
-    <link href="<{$appurl}>/assets/css/style.css?v=38" rel="stylesheet">
+    <link href="<{$appurl}>/assets/css/ut-visual.css" rel="stylesheet">
+    <style>body { background-color: #f9fbfd; }</style>
     <script src="<{$appurl}>/assets/js/jquery.min.js"></script>
     <script src="<{$appurl}>/assets/js/bootstrap.bundle.min.js"></script>
     <script>window.UT_APPURL="<{$appurl}>";window.UT_DEVELOP="<{$develop}>";</script>
@@ -35,10 +36,10 @@
                     <li class="nav-item d-none d-md-block"><a class="nav-link" href="<{url=>Link("ut-frame","syslog")}>" title="系统日志"><i class="fas fa-location-arrow"></i></a></li>
                     <li class="nav-item d-none d-md-block"><a class="nav-link" href="<{url=>Link("ut-frame","task")}>" title="在建项目"><i class="fas fa-history"></i></a></li>
                     <li class="nav-item dropdown d-none d-md-block">
-                        <a class="nav-link" href="#" id="notifDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="官方消息"><i class="fas fa-bell"></i>
+                        <a class="nav-link" href="#" id="ut-notif-dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="官方消息"><i class="fas fa-bell"></i>
                         <!--<span class="notification">0</span>-->
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notifDropdown">
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="ut-notif-dropdown">
                             <li><h6 class="dropdown-header">官方消息</h6></li>
                             <{loop=>$message $rows}>
                             <li><div class="dropdown-item-text small"><span class="badge bg-success rounded-circle p-1 me-2"><{inc=>CnSubStr($rows,1)}></span><{$rows}></div></li>
@@ -57,7 +58,7 @@
                             <li><a class="dropdown-item" href="<{url=>Link("ut-frame","login","do=out")}>"><i class="fas fa-sign-out-alt fa-fw me-2"></i>退出系统</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item d-md-none"><button class="btn btn-link nav-link px-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarNav" aria-controls="sidebarNav" aria-label="菜单"><i class="fas fa-bars"></i></button></li>
+                    <li class="nav-item d-md-none"><button class="btn btn-link nav-link px-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#ut-sidebar-nav" aria-controls="ut-sidebar-nav" aria-label="菜单"><i class="fas fa-bars"></i></button></li>
                         </ul>
                     </div>
                 </div>
@@ -65,10 +66,10 @@
         </header>
         <!-- End Navbar -->
         <!-- Sidebar -->
-        <nav class="col-md-2 offcanvas-md offcanvas-start bg-white border-end py-2" tabindex="-1" id="sidebarNav" aria-labelledby="sidebarNavLabel">
+        <nav class="col-md-2 offcanvas-md offcanvas-start bg-white border-end py-2" tabindex="-1" id="ut-sidebar-nav" aria-labelledby="ut-sidebar-nav-label">
             <div class="offcanvas-header border-bottom">
-                <span class="offcanvas-title fw-bold" id="sidebarNavLabel">UT Develop</span>
-                <button type="button" class="btn-close" data-bs-toggle="offcanvas" data-bs-target="#sidebarNav" aria-label="关闭"></button>
+                <span class="offcanvas-title fw-bold" id="ut-sidebar-nav-label">UT Develop</span>
+                <button type="button" class="btn-close" data-bs-toggle="offcanvas" data-bs-target="#ut-sidebar-nav" aria-label="关闭"></button>
             </div>
             <div class="offcanvas-body flex-column p-0">
             <div class="d-flex align-items-center px-3 pt-3 mb-3">

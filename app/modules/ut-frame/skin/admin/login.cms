@@ -6,7 +6,7 @@
     <title>UT Develop</title>
     <link href="<{$appurl}>/assets/css/bootstrap.min.css" rel="stylesheet">
     <link href="<{$appurl}>/assets/css/fontawesome.min.css" rel="stylesheet">
-    <link href="<{$appurl}>/assets/css/style.css?v=11" rel="stylesheet">
+    <link href="<{$appurl}>/assets/css/ut-visual.css" rel="stylesheet">
 </head>
 <body class="bg-light">
     <div class="container">

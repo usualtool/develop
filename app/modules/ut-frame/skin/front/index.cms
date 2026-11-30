@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="<{$appurl}>/assets/css/bootstrap.min.css" rel="stylesheet">
     <link href="<{$appurl}>/assets/css/fontawesome.min.css" rel="stylesheet">
-    <link href="<{$appurl}>/assets/css/style.css?v=11" rel="stylesheet">
+    <link href="<{$appurl}>/assets/css/ut-visual.css" rel="stylesheet">
 </head>
 <body>
 <section class="ut-hero">

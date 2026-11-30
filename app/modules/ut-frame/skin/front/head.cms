@@ -6,7 +6,7 @@
     <title><{$webplace}> - <{$appname}></title>
     <link href="<{$appurl}>/assets/css/bootstrap.min.css" rel="stylesheet">
     <link href="<{$appurl}>/assets/css/fontawesome.min.css" rel="stylesheet">
-    <link href="<{$appurl}>/assets/css/style.css?v=11" rel="stylesheet">
+    <link href="<{$appurl}>/assets/css/ut-visual.css" rel="stylesheet">
     <script src="<{$appurl}>/assets/js/jquery.min.js"></script>
     <script src="<{$appurl}>/assets/js/bootstrap.bundle.min.js"></script>
 </head>
@@ -22,7 +22,7 @@
                     <a class="nav-link dropdown-toggle" href="#" id="langDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-language"></i> <{lang=>lg}></a>
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="langDropdown">
                         <{loop=>$lang $row}>
-                        <li><a class="dropdown-item" href="javascript:void(0);" onclick="clicklang('<{$row}>')"><{lang=>set->speak,return=>$row}></a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0);" onclick="ut_click_lang('<{$row}>')"><{lang=>set->speak,return=>$row}></a></li>
                         <{/loop}>
                     </ul>
                 </li>

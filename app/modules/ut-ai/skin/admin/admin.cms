@@ -26,7 +26,7 @@
                                         <tr>
                                             <td><{$row->id}></td>
                                             <td><{$row->username}></td>
-                                            <td><span class="badge <{if $row["state"]==1}>badge-danger<{else}>badge-success<{/if}>"><{$row->state_text}></span></td>
+                                            <td><span class="badge <{if $row["state"]==1}>text-bg-danger<{else}>text-bg-success<{/if}>"><{$row->state_text}></span></td>
                                             <td><{$row->addtime}></td>
                                             <td><{$row->logintime}></td>
                                             <td>
@@ -46,15 +46,15 @@
                             <div class="card-body">
                                 <form method="post" action="<{url=>Link($module,'admin','do=save')}>">
                                     <input type="hidden" name="id" value="<{$edit->id}>">
-                                    <div class="form-group">
+                                    <div class="mb-3">
                                         <label>账号</label>
                                         <input type="text" name="username" class="form-control" value="<{$edit->username}>" placeholder="字母、数字、下划线">
                                     </div>
-                                    <div class="form-group">
+                                    <div class="mb-3">
                                         <label>密码<{if $edit["id"]>0}>（留空则不修改）<{/if}></label>
                                         <input type="text" name="pwd" class="form-control" value="" placeholder="输入密码，保存时自动 MD5">
                                     </div>
-                                    <div class="form-group">
+                                    <div class="mb-3">
                                         <label>状态</label>
                                         <select name="state" class="form-control">
                                             <option value="0" <{if $edit["state"]==0}>selected<{/if}>>正常</option>

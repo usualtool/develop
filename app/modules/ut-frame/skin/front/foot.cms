@@ -1,4 +1,4 @@
     <footer class="container text-center py-3 small text-muted">版权所有 &copy; <{php=>echo date("Y");}> <{$appname}></footer>
-    <script src="<{$appurl}>/assets/js/ready.js"></script>
+    <script src="<{$appurl}>/assets/js/ut-visual.js"></script>
 </body>
 </html>

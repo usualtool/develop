@@ -2,7 +2,7 @@
     </div>
 </div>
 <script src="<{$appurl}>/assets/js/sweetalert2.min.js"></script>
-<script src="<{$appurl}>/assets/js/ready.js?v=5"></script>
+<script src="<{$appurl}>/assets/js/ut-visual.js"></script>
 <{if $lock==1}>
     <{php=>
         $param=usualtool\Lib\Inc::CurPageUrl();
@@ -13,14 +13,14 @@
         $param=str_replace("=","__",$param);
     }>
     <script>
-    if(getcookie("Lock")==1){
+    if(ut_get_cookie("Lock")==1){
         window.location.href="<{php=>echo usualtool\Lib\Route::Link("ut-frame","lock","u=".$param);}>";
     }else{
         var timer;
         window.onload=document.onmousemove=document.onkeydown=function(){
             clearTimeout(timer);
             timer=setTimeout(function(){
-                setcookie("Lock",1);
+                ut_set_cookie("Lock",1);
                 window.location.href="<{php=>echo usualtool\Lib\Route::Link("ut-frame","lock","u=".$param);}>";
             },5*60*1000);
         };

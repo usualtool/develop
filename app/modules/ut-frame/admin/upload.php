@@ -10,15 +10,26 @@ class Upload{
         $do=empty($_GET["do"]) ? ($_POST["do"] ?? "") : $_GET["do"];
         if($do=="del"){
             $img=(str_replace("..","",$_POST['img'] ?? ""));
-            if(in_array(substr($img,-4),array(
+            $img=parse_url($img,PHP_URL_PATH) ?: $img;
+            if(in_array(strtolower(substr($img,-4)),array(
                 ".jpg",
+                ".jpeg",
                 ".png",
                 ".gif"))){
-                $img=str_replace($config["APPURL"],OPEN_ROOT,$img);
-                Inc::UnlinkFile($img);
-                echo json_encode(array("error"=>0));
+                if(strpos($img,"/assets/")!==false){
+                    $img=substr($img,strpos($img,"/assets/"));
+                }
+                $file=$img[0]==="/" ? OPEN_ROOT.$img : OPEN_ROOT."/".$img;
+                $ok=Inc::UnlinkFile($file);
+                echo json_encode(array(
+                    "error"=>$ok?0:1,
+                    "msg"=>$ok?"删除成功!":"文件不存在或删除失败!"
+                ));
             }else{
-                echo json_encode(array("error"=>1));
+                echo json_encode(array(
+                    "error"=>1,
+                    "msg"=>"文件类型不允许删除!"
+                ));
             }
         }else{
             if(!empty($_POST['l'])){
