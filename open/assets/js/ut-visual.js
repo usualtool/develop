@@ -40,6 +40,12 @@ function ut_change_action(id) {
     }
     target.style.display = doObj.value === "move" ? "" : "none";
 }
+function ut_del_item(id) {
+    var obj = document.getElementById(id);
+    if (obj && obj.parentNode) {
+        obj.parentNode.removeChild(obj);
+    }
+}
 function ut_upload(fileid, inputid, folder, posturl) {
     var fileobj = document.getElementById(fileid);
     if (!fileobj || !fileobj.files || !fileobj.files.length) {
