@@ -176,21 +176,6 @@ a, a:hover {
 	color: #6c757d;
 }
 
-@media (max-width:767.98px) {
-	main > .container-fluid {
-		padding-right: 0;
-		padding-left: 0;
-	}
-	main > .container-fluid > .row {
-		margin-right: 0;
-		margin-left: 0;
-	}
-	main > .container-fluid > .row > [class*="col"] {
-		padding-right: 0;
-		padding-left: 0;
-	}
-}
-
 .ut-hero {
 	position: relative;
 	display: flex;
@@ -309,26 +294,6 @@ a, a:hover {
 	animation: ut-rise .7s cubic-bezier(.2, .7, .2, 1) both;
 }
 
-@media(max-width: 767px) {
-	.ut-hero::before {
-		background-size: 36px 36px;
-	}
-
-	.ut-hero h1 {
-		font-size: 28px;
-		letter-spacing: -.01em;
-	}
-
-	.ut-hero-line {
-		margin-top: 22px;
-	}
-
-	.ut-hero-sub {
-		font-size: 13px;
-		letter-spacing: .12em;
-	}
-}
-
 .swal2-title {
 	font-size: 16px !important;
 	margin-bottom: 10px !important;
@@ -408,7 +373,42 @@ a, a:hover {
 	padding-bottom: 0.5rem !important;
 }
 
+#ut-content {
+	display: none; 
+}
+.ut-no-caret::after {
+	content: none;
+}
 @media (min-width: 768px) {
+	main > .container-fluid {
+		padding-right: 0;
+		padding-left: 0;
+	}
+	main > .container-fluid > .row {
+		margin-right: 0;
+		margin-left: 0;
+	}
+	main > .container-fluid > .row > [class*="col"] {
+		padding-right: 0;
+		padding-left: 0;
+	}
+	.ut-hero::before {
+		background-size: 36px 36px;
+	}
+
+	.ut-hero h1 {
+		font-size: 28px;
+		letter-spacing: -.01em;
+	}
+
+	.ut-hero-line {
+		margin-top: 22px;
+	}
+
+	.ut-hero-sub {
+		font-size: 13px;
+		letter-spacing: .12em;
+	}
 	#ut-sidebar-nav {
 		position: sticky;
 		top: var(--ut-header-h, 56px);
@@ -438,4 +438,3 @@ a, a:hover {
 		background-color: #999;
 	}
 }
-#ut-content { display: none; }
