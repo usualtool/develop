@@ -49,7 +49,7 @@ class Plugin_view{
             array($pid,$plugin_file)
         );
         if($bs5){
-            echo '<script>window.addEventListener("DOMContentLoaded",function(){if(!document.querySelector(\'link[href*="bootstrap.ut-scope.min.css"]\')){var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/css/bootstrap.ut-scope.min.css";document.head.appendChild(l);}if(!document.querySelector(\'script[src*="bootstrap.bundle.min.js"]\')&&typeof bootstrap==="undefined"){var s=document.createElement("script");s.src="/assets/js/bootstrap.bundle.min.js";document.head.appendChild(s);}if(typeof jQuery==="undefined"){var j=document.createElement("script");j.src="/assets/js/jquery.min.js";document.head.appendChild(j);}});</script>' . "\n";
+            echo '<script>window.addEventListener("DOMContentLoaded",function(){if(!document.querySelector(\'link[href*="bootstrap.min.css"]\')){var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/css/bootstrap.min.css";document.head.appendChild(l);}if(!document.querySelector(\'script[src*="bootstrap.bundle.min.js"]\')&&typeof bootstrap==="undefined"){var s=document.createElement("script");s.src="/assets/js/bootstrap.bundle.min.js";document.head.appendChild(s);}if(typeof jQuery==="undefined"){var j=document.createElement("script");j.src="/assets/js/jquery.min.js";document.head.appendChild(j);}});</script>' . "\n";
         }
         $this->app->Open("plugin_view.cms");
     }
