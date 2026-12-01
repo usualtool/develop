@@ -8,7 +8,6 @@
     <link href="<{$appurl}>/assets/css/fontawesome.min.css" rel="stylesheet">
     <link href="<{$appurl}>/assets/css/ut-visual.css" rel="stylesheet">
     <script src="<{$appurl}>/assets/js/jquery.min.js"></script>
-    <script src="<{$appurl}>/assets/js/jquery.min.js"></script>
     <script src="<{$appurl}>/assets/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
