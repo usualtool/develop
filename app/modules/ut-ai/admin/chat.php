@@ -1,5 +1,5 @@
 <?php
-namespace Controller\Ut_frame\Admin;
+namespace Controller\Ut_ai\Admin;
 use usualtool\Lib\Ai as UAiLib;
 use Model\Ut_ai\Config;
 class Chat{
@@ -7,14 +7,23 @@ class Chat{
         $this->index();
     }
     public function index(){
-        header('Content-Type: application/json;charset=utf-8');
+        header('Content-Type: text/event-stream;charset=utf-8');
+        header('Cache-Control: no-cache');
+        header('X-Accel-Buffering: no');
+        while(ob_get_level()>0){@ob_end_flush();}
+        $send=function($event,$text=""){
+            echo "data: ".json_encode(array("event"=>$event,"text"=>(string)$text),JSON_UNESCAPED_UNICODE)."\n\n";
+            @flush();
+        };
         if($_SERVER["REQUEST_METHOD"]!=="POST"){
-            echo json_encode(array("error"=>"Method Error"));
+            $send("error","Method Error");
+            $send("end");
             return;
         }
         $message=trim((string)($_POST["message"]??""));
         if($message===""){
-            echo json_encode(array("error"=>"消息不能为空"));
+            $send("error","消息不能为空");
+            $send("end");
             return;
         }
         if(mb_strlen($message)>4000){
@@ -27,7 +36,8 @@ class Chat{
             $model=$cfg["allowed_models"][0];
         }
         if($model===""){
-            echo json_encode(array("error"=>"未配置AI模型，请先在「AI 应用-配置」中设置"));
+            $send("error","未配置AI模型，请先在「AI 应用-配置」中设置");
+            $send("end");
             return;
         }
         $messages=array();
@@ -57,20 +67,12 @@ class Chat{
             }
         }
         $messages[]=array("role"=>"user","content"=>$message);
-        if(($_POST["stream"]??"")==="1"){
-            if(!class_exists("usualtool\\Ai\\Ai")){
-                echo json_encode(array("error"=>"AI扩展未安装"));
-                return;
+        $reply=UAiLib::ToolStream($messages,$model,function($event,$payload)use($send){
+            if($event==="content"||$event==="error"){
+                $send($event,$payload);
             }
-            $ai=new \usualtool\Ai\Ai();
-            echo $ai->Chat($messages,$model,true);
-            return;
-        }
-        $result=UAiLib::Fetch($messages,$model);
-        echo json_encode(array(
-            "content"=>(string)$result["content"],
-            "error"=>(string)$result["error"],
-            "model"=>$model
-        ),JSON_UNESCAPED_UNICODE);
+        },5);
+        $send("reply",$reply);
+        $send("end");
     }
 }

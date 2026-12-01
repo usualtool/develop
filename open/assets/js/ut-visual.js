@@ -40,12 +40,6 @@ function ut_change_action(id) {
     }
     target.style.display = doObj.value === "move" ? "" : "none";
 }
-function ut_del_item(id) {
-    var obj = document.getElementById(id);
-    if (obj && obj.parentNode) {
-        obj.parentNode.removeChild(obj);
-    }
-}
 function ut_upload(fileid, inputid, folder, posturl) {
     var fileobj = document.getElementById(fileid);
     if (!fileobj || !fileobj.files || !fileobj.files.length) {
@@ -134,6 +128,12 @@ function ut_uploads(number, folder, posturl, inputtype, inputfield) {
     });
     document.body.appendChild(picker);
     picker.click();
+}
+function ut_del_item(id) {
+    var obj = document.getElementById(id);
+    if (obj && obj.parentNode) {
+        obj.parentNode.removeChild(obj);
+    }
 }
 function ut_del_img(o, u) {
     var node = o.closest("li") || o.parentNode;
@@ -259,6 +259,93 @@ function ut_ai_chat(url) {
     function aiesc(s) {
         return $("<div>").text(s).html();
     }
+    function ut_md(s) {
+        function inline(t) {
+            t = aiesc(t);
+            t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
+            t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+            t = t.replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+            t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+            return t;
+        }
+        var lines = String(s == null ? "" : s).replace(/\r\n?/g, "\n").split("\n");
+        var out = [], code = null, list = null, items = [];
+        function closeList() {
+            if (list) {
+                out.push("<" + list + ">" + items.join("") + "</" + list + ">");
+                list = null;
+                items = [];
+            }
+        }
+        for (var i = 0; i < lines.length; i++) {
+            var line = lines[i], m;
+            if (/^\s*```/.test(line)) {
+                if (code) {
+                    out.push("<pre><code>" + aiesc(code.join("\n")) + "</code></pre>");
+                    code = null;
+                } else {
+                    closeList();
+                    code = [];
+                }
+                continue;
+            }
+            if (code) { code.push(line); continue; }
+            if (/^\s*$/.test(line)) { closeList(); continue; }
+            if (/^\s*\|/.test(line)) {
+                var rows = [];
+                while (i < lines.length && /^\s*\|/.test(lines[i])) { rows.push(lines[i]); i++; }
+                i--;
+                if (rows.length > 1 && /^\s*\|[\s:|-]+\|\s*$/.test(rows[1])) {
+                    closeList();
+                    var head = '<table class="table table-sm"><thead><tr>';
+                    var cols = rows[0].split("|").slice(1, -1);
+                    for (var c = 0; c < cols.length; c++) { head += "<th>" + inline(cols[c].trim()) + "</th>"; }
+                    head += "</tr></thead><tbody>";
+                    for (var r = 2; r < rows.length; r++) {
+                        var cs = rows[r].split("|").slice(1, -1);
+                        head += "<tr>";
+                        for (var c2 = 0; c2 < cs.length; c2++) { head += "<td>" + inline(cs[c2].trim()) + "</td>"; }
+                        head += "</tr>";
+                    }
+                    out.push('<div class="table-responsive">' + head + "</tbody></table></div>");
+                    continue;
+                }
+                for (var r2 = 0; r2 < rows.length; r2++) { out.push("<p>" + inline(rows[r2]) + "</p>"); }
+                continue;
+            }
+            if ((m = line.match(/^(#{1,6})\s+(.*)$/))) {
+                closeList();
+                var n = m[1].length;
+                out.push("<h" + n + ' class="h6 fw-bold">' + inline(m[2]) + "</h" + n + ">");
+                continue;
+            }
+            if ((m = line.match(/^\s*[-*+]\s+(.*)$/))) {
+                if (list !== "ul") { closeList(); list = "ul"; }
+                items.push("<li>" + inline(m[1]) + "</li>");
+                continue;
+            }
+            if ((m = line.match(/^\s*\d+\.\s+(.*)$/))) {
+                if (list !== "ol") { closeList(); list = "ol"; }
+                items.push("<li>" + inline(m[1]) + "</li>");
+                continue;
+            }
+            if (/^\s*>\s?/.test(line)) {
+                closeList();
+                out.push("<blockquote>" + inline(line.replace(/^\s*>\s?/, "")) + "</blockquote>");
+                continue;
+            }
+            if (/^\s*(---+|\*\*\*+|___+)\s*$/.test(line)) {
+                closeList();
+                out.push("<hr>");
+                continue;
+            }
+            closeList();
+            out.push("<p>" + inline(line) + "</p>");
+        }
+        closeList();
+        if (code) { out.push("<pre><code>" + aiesc(code.join("\n")) + "</code></pre>"); }
+        return out.join("");
+    }
     function aiadd(role, text, raw) {
         var mine = role === "user";
         var row = $("<div>").addClass("d-flex mb-2 " + (mine ? "justify-content-end" : "justify-content-start"));
@@ -266,8 +353,10 @@ function ut_ai_chat(url) {
             .addClass((mine ? "bg-primary text-white" : "text-body") + " rounded-3 px-3 py-2 small ut-aichat-bubble");
         if (raw) {
             bubble.html(text);
-        } else {
+        } else if (mine) {
             bubble.html(aiesc(text).replace(/\n/g, "<br>"));
+        } else {
+            bubble.html(ut_md(text));
         }
         row.append(bubble);
         $("#ut-aichat").append(row);
@@ -277,7 +366,7 @@ function ut_ai_chat(url) {
     function aibusy(show) {
         $("#ut-aichat-send").prop("disabled", show).toggleClass("disabled", show);
         if (show) {
-            busyRow = aiadd("assistant", '<span class="text-muted">思考中...</span>', true).parent();
+            busyRow = aiadd("assistant", '<span class="text-muted"><span class="spinner-border spinner-border-sm me-1"></span>思考中...</span>', true).parent();
         } else if (busyRow) {
             busyRow.remove();
             busyRow = null;
@@ -292,76 +381,87 @@ function ut_ai_chat(url) {
         aiadd("user", v);
         aiHistory.push({ role: "user", content: v });
         aibusy(true);
+        var streamRow = null;
+        var streamText = "";
         var body = new URLSearchParams({
             message: v,
-            history: JSON.stringify(aiHistory.slice(-10)),
-            stream: "1"
+            history: JSON.stringify(aiHistory.slice(-10))
         });
+        function handleEvent(obj) {
+            if (obj.event === "content") {
+                if (!streamRow) {
+                    aibusy(false);
+                    streamRow = aiadd("assistant", "", false);
+                }
+                streamText += obj.text || "";
+                streamRow.html(aiesc(streamText).replace(/\n/g, "<br>"));
+                $("#ut-aichat").scrollTop($("#ut-aichat")[0].scrollHeight);
+            } else if (obj.event === "error") {
+                if (streamRow) {
+                    streamRow.html('<span class="text-danger">' + aiesc(obj.text || "") + "</span>");
+                } else {
+                    aibusy(false);
+                    aiadd("assistant", "出错了：" + (obj.text || ""));
+                }
+            } else if (obj.event === "reply") {
+                var content = (obj.text || "").trim();
+                if (streamRow) {
+                    streamRow.html(content !== "" ? ut_md(content) : '<span class="text-muted">（空回复）</span>');
+                } else {
+                    aibusy(false);
+                    aiadd("assistant", content !== "" ? content : "（空回复）");
+                }
+                if (content !== "") {
+                    aiHistory.push({ role: "assistant", content: content });
+                }
+            } else if (obj.event === "end") {
+                aibusy(false);
+            }
+        }
         fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
             body: body.toString()
         }).then(function(res) {
-            if (!res.ok || !res.body) {
+            if (!res.ok) {
                 throw new Error("HTTP " + res.status);
             }
             var reader = res.body.getReader();
             var decoder = new TextDecoder("utf-8");
-            var bubble = null;
-            var full = "";
-            var buffer = "";
-            function feed(text) {
-                if (bubble === null) {
-                    aibusy(false);
-                    bubble = aiadd("assistant", "");
-                    full = "";
-                }
-                full += text;
-                bubble.html(aiesc(full).replace(/\n/g, "<br>"));
-                $("#ut-aichat").scrollTop($("#ut-aichat")[0].scrollHeight);
+            var buf = "";
+            function processBuf() {
+                var parts = buf.split("\n\n");
+                buf = parts.pop();
+                parts.forEach(function(chunk) {
+                    chunk.split("\n").forEach(function(line) {
+                        if (line.indexOf("data: ") === 0) {
+                            try {
+                                handleEvent(JSON.parse(line.slice(6)));
+                            } catch (e) {}
+                        }
+                    });
+                });
             }
             function pump() {
                 return reader.read().then(function(r) {
                     if (r.done) {
-                        if (bubble === null) {
-                            aibusy(false);
-                            aiadd("assistant", "（空回复）");
-                        } else if (full === "") {
-                            bubble.html('<span class="text-muted">（空回复）</span>');
-                        } else {
-                            aiHistory.push({ role: "assistant", content: full });
-                        }
+                        buf += decoder.decode();
+                        if (buf.trim() !== "") { processBuf(); }
                         return;
                     }
-                    buffer += decoder.decode(r.value, { stream: true });
-                    var lines = buffer.split("\n");
-                    buffer = lines.pop();
-                    lines.forEach(function(line) {
-                        line = line.trim();
-                        if (line.indexOf("data:") !== 0) {
-                            return;
-                        }
-                        var jsonStr = line.slice(5).trim();
-                        if (jsonStr === "[DONE]") {
-                            return;
-                        }
-                        try {
-                            var data = JSON.parse(jsonStr);
-                            if (data.error) {
-                                var msg = typeof data.error === "object" ? (data.error.message || JSON.stringify(data.error)) : data.error;
-                                feed("出错了：" + msg);
-                            } else if (data.choices && data.choices[0] && data.choices[0].delta && data.choices[0].delta.content) {
-                                feed(data.choices[0].delta.content);
-                            }
-                        } catch (e) {}
-                    });
+                    buf += decoder.decode(r.value, { stream: true });
+                    processBuf();
                     return pump();
                 });
             }
             return pump();
         }).catch(function() {
             aibusy(false);
-            aiadd("assistant", "请求失败，请检查网络或AI配置后重试");
+            if (streamRow) {
+                streamRow.html('<span class="text-danger">请求失败，请检查网络或AI配置后重试</span>');
+            } else {
+                aiadd("assistant", "请求失败，请检查网络或AI配置后重试");
+            }
         });
     }
     $("#ut-aichat-input").on("keydown", function(e) {

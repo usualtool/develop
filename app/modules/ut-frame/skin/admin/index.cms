@@ -52,7 +52,7 @@
                             <div class="card-footer bg-white">
                                 <div class="input-group">
                                     <input type="text" class="form-control" id="ut-aichat-input" maxlength="4000">
-                                    <button type="button" class="btn btn-primary" id="ut-aichat-send" data-ut-aichat-url="<{url=>Link("ut-frame","chat")}>" onclick="ut_ai_chat(this.getAttribute('data-ut-aichat-url'))"><i class="fas fa-paper-plane me-1"></i>发送</button>
+                                    <button type="button" class="btn btn-primary" id="ut-aichat-send" data-ut-aichat-url="<{url=>Link("ut-ai","chat")}>" onclick="ut_ai_chat(this.getAttribute('data-ut-aichat-url'))"><i class="fas fa-paper-plane me-1"></i>发送</button>
                                 </div>
                             </div>
                         </div>
