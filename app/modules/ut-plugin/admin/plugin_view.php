@@ -37,18 +37,9 @@ class Plugin_view{
             $sign=md5($code);
             $text=is_file($plugin_file) ? file_get_contents($plugin_file) : "";
             $marked=preg_match('/\/\*'.$pid.'-md5:([0-9a-f]{32})\*\//',$text,$m) ? $m[1] : "";
-            $need=$text==="" || ($marked!=="" && $marked!==$sign);
-            if($bs5){
-                $need=$need || ($text!=="" && strpos($text,"ut-plugin-content")===false);
-            }else{
-                $need=$need || ($text!=="" && strpos($text,"ut-plugin-content")!==false);
-            }
+            $need=$text==="" || ($marked!=="" && $marked!==$sign) || strpos($text,"id=\"ut-plugin-".$pid."\"")===false;
             if($need){
-                if($bs5){
-                    @file_put_contents($plugin_file,"<?php /*".$pid."-md5:".$sign."*/?>\r\n<div class=\"ut-plugin-content\">\n".$code."\n</div>");
-                }else{
-                    @file_put_contents($plugin_file,"<?php /*".$pid."-md5:".$sign."*/?>\r\n".$code);
-                }
+                @file_put_contents($plugin_file,"<?php /*".$pid."-md5:".$sign."*/?>\r\n<div class=\"ut-plugin-content\" id=\"ut-plugin-".$pid."\">\n".$code."\n</div>");
             }
         }elseif(!is_file($plugin_file)){
             $plugin_file="";
