@@ -7,6 +7,9 @@ class Chat{
         $this->index();
     }
     public function index(){
+        if(session_status()===PHP_SESSION_ACTIVE){
+            session_write_close();
+        }
         header('Content-Type: text/event-stream;charset=utf-8');
         header('Cache-Control: no-cache');
         header('X-Accel-Buffering: no');
@@ -68,7 +71,7 @@ class Chat{
         }
         $messages[]=array("role"=>"user","content"=>$message);
         $reply=UAiLib::ToolStream($messages,$model,function($event,$payload)use($send){
-            if($event==="content"||$event==="error"){
+            if($event==="content"||$event==="error"||$event==="busy"||$event==="thinking"){
                 $send($event,$payload);
             }
         },5);

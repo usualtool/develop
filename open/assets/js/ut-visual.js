@@ -403,6 +403,14 @@ function ut_ai_chat(url) {
                     aibusy(false);
                     aiadd("assistant", "出错了：" + (obj.text || ""));
                 }
+            } else if (obj.event === "busy" || obj.event === "thinking") {
+                if (streamRow) {
+                    streamRow.html(aiesc(streamText).replace(/\n/g, "<br>") +
+                        '<span class="text-muted ms-1"><span class="spinner-border spinner-border-sm me-1"></span>执行中...</span>');
+                } else if (!busyRow) {
+                    aibusy(true);
+                }
+                $("#ut-aichat").scrollTop($("#ut-aichat")[0].scrollHeight);
             } else if (obj.event === "reply") {
                 var content = (obj.text || "").trim();
                 if (streamRow) {
