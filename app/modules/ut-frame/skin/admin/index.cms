@@ -40,7 +40,7 @@
                     <{/loop}>
                 </div>
                 <div class="row mt-3">
-                    <div class="col-md-6">
+                    <div class="col-md-6 mb-2">
                         <div class="card h-100 d-flex flex-column">
                             <div class="card-header">
                                 <div class="d-flex justify-content-between align-items-center w-100">
@@ -52,7 +52,7 @@
                             <div class="card-footer bg-white">
                                 <div class="input-group">
                                     <input type="text" class="form-control" id="ut-aichat-input" maxlength="4000">
-                                    <button type="button" class="btn btn-primary" id="ut-aichat-send" data-ut-aichat-url="<{url=>Link("ut-ai","chat")}>" onclick="ut_ai_chat(this.getAttribute('data-ut-aichat-url'))"><i class="fas fa-paper-plane me-1"></i>发送</button>
+                                    <button type="button" class="btn btn-primary" id="ut-aichat-send" data-ut-aichat-url="<{url=>Link("ut-ai","talk")}>" onclick="ut_ai_chat(this.getAttribute('data-ut-aichat-url'))"><i class="fas fa-paper-plane me-1"></i>发送</button>
                                 </div>
                             </div>
                         </div>
@@ -69,7 +69,6 @@
                                 <table class="table table-hover mb-0 h-100">
                                     <thead>
                                         <tr>
-                                            <th scope="col">ID</th>
                                             <th scope="col">管理者</th>
                                             <th scope="col">IP地址</th>
                                             <th scope="col">登录时间</th>
@@ -78,7 +77,6 @@
                                     <tbody>
                                         <{loop=>$loginlog $rows}>
                                         <tr>
-                                            <td><{$rows->id}></td>
                                             <td><{$rows->username}></td>
                                             <td><{$rows->ip}></td>
                                             <td><{$rows->logintime}></td>
