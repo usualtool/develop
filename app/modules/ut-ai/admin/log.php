@@ -34,11 +34,11 @@ class Log{
         $offset=($curpage-1)*$listnum;
         $log=new LogModel();
         if($taskId>0){
-            $total=intval(Data::QueryData("cms_ai_log","id","task_id=?","","0,1",array($taskId))["querynum"] ?? 0);
+            $total=ceil(intval(Data::QueryData("cms_ai_log","id","task_id=?","","0,1",array($taskId))["querynum"] ?? 0)/$listnum);
             $list=$log->GetByTask($taskId,$offset.",".$listnum);
             $title="任务 #".$taskId." 的执行日志";
         }else{
-            $total=intval(Data::RunYu("SELECT COUNT(*) AS c FROM cms_ai_log")[0]["c"] ?? 0);
+            $total=ceil(intval(Data::QueryData("cms_ai_log","","","","0,1",array())["querynum"] ?? 0)/$listnum);
             $list=$log->GetList($offset.",".$listnum);
             $title="AI 执行日志";
         }

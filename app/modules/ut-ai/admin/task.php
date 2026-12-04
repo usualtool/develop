@@ -33,7 +33,7 @@ class Task{
         }
         $curpage=intval($_GET["page"] ?? 1);
         $listnum=20;
-        $total=intval(Data::RunYu("SELECT COUNT(*) AS c FROM cms_ai_task")[0]["c"] ?? 0);
+        $total=ceil(intval(Data::QueryData("cms_ai_task","","","","0,1",array())["querynum"] ?? 0)/$listnum);
         $offset=($curpage-1)*$listnum;
         $list=(new TaskModel())->GetList($offset.",".$listnum);
         $cfg=(new ConfigModel())->Get();

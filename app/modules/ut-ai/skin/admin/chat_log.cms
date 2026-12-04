@@ -1,0 +1,112 @@
+<{include "$pubtemp/head.cms"}>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="<{$develop}>/"><i class="fas fa-home"></i></a></li>
+                        <li class="breadcrumb-item"><a href="<{url=>Link($module)}>">AI能力</a></li>
+                        <li class="breadcrumb-item"><a href="<{url=>Link($module,'chat','lb='.$lb)}>">对话日志</a></li>
+                        <li class="breadcrumb-item"><{$title}></li>
+                        <li class="breadcrumb-item"><{item=>$module,$backitem}></li>
+                    </ul>
+                </div>
+                <{if empty($row)}>
+                <div class="alert alert-warning">记录不存在或不属于当前会话类型。<a href="<{url=>Link($module,'chat','lb='.$lb)}>">返回列表</a></div>
+                <{else}>
+                <div class="card mb-3">
+                    <div class="card-header"><i class="fas fa-user"></i> 提问 <span class="text-muted small ms-2"><{$qtime}></span></div>
+                    <div class="card-body"><div class="mb-0" id="ut-chatlog-q"></div></div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-header"><i class="fas fa-robot"></i> 回答 <span class="text-muted small ms-2"><{$atime}></span></div>
+                    <div class="card-body"><div class="mb-0" id="ut-chatlog-a"></div></div>
+                </div>
+                <a class="btn btn-secondary" href="<{url=>Link($module,'chat','lb='.$lb)}>"><i class="fas fa-arrow-left"></i> 返回列表</a>
+                <{/if}>
+            </div>
+        </div>
+    </div>
+    <textarea class="d-none" id="ut-chatlog-q-src"><{$question_html}></textarea>
+    <textarea class="d-none" id="ut-chatlog-a-src"><{$answer_html}></textarea>
+    <script>
+    $(function(){
+        function esc(s){return $("<div>").text(s).html();}
+        function md(s){
+            function inline(t){
+                t=esc(t);
+                t=t.replace(/`([^`]+)`/g,"<code>$1</code>");
+                t=t.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+                t=t.replace(/(^|[^*])\*([^*]+)\*/g,"$1<em>$2</em>");
+                t=t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+                return t;
+            }
+            var lines=String(s==null?"":s).replace(/\r\n?/g,"\n").split("\n");
+            var out=[],code=null,list=null,items=[];
+            function closeList(){if(list){out.push("<"+list+">"+items.join("")+"</"+list+">");list=null;items=[];}}
+            for(var i=0;i<lines.length;i++){
+                var line=lines[i],m;
+                if(/^\s*```/.test(line)){
+                    if(code){out.push("<pre><code>"+esc(code.join("\n"))+"</code></pre>");code=null;}
+                    else{closeList();code=[];}
+                    continue;
+                }
+                if(code){code.push(line);continue;}
+                if(/^\s*$/.test(line)){closeList();continue;}
+                if(/^\s*\|/.test(line)){
+                    var rows=[];
+                    while(i<lines.length && /^\s*\|/.test(lines[i])){rows.push(lines[i]);i++;}
+                    i--;
+                    if(rows.length>1 && /^\s*\|[\s:|-]+\|\s*$/.test(rows[1])){
+                        closeList();
+                        var head='<table class="table table-sm"><thead><tr>';
+                        var cols=rows[0].split("|").slice(1,-1);
+                        for(var c=0;c<cols.length;c++){head+="<th>"+inline(cols[c].trim())+"</th>";}
+                        head+="</tr></thead><tbody>";
+                        for(var r=2;r<rows.length;r++){
+                            var cs=rows[r].split("|").slice(1,-1);
+                            head+="<tr>";
+                            for(var c2=0;c2<cs.length;c2++){head+="<td>"+inline(cs[c2].trim())+"</td>";}
+                            head+="</tr>";
+                        }
+                        out.push('<div class="table-responsive">'+head+"</tbody></table></div>");
+                        continue;
+                    }
+                    for(var r2=0;r2<rows.length;r2++){out.push("<p>"+inline(rows[r2])+"</p>");}
+                    continue;
+                }
+                if((m=line.match(/^(#{1,6})\s+(.*)$/))){
+                    closeList();
+                    var n=m[1].length;
+                    out.push("<h"+n+' class="h6 fw-bold">'+inline(m[2])+"</h"+n+">");
+                    continue;
+                }
+                if((m=line.match(/^\s*[-*+]\s+(.*)$/))){
+                    if(list!=="ul"){closeList();list="ul";}
+                    items.push("<li>"+inline(m[1])+"</li>");
+                    continue;
+                }
+                if((m=line.match(/^\s*\d+\.\s+(.*)$/))){
+                    if(list!=="ol"){closeList();list="ol";}
+                    items.push("<li>"+inline(m[1])+"</li>");
+                    continue;
+                }
+                if(/^\s*>\s?/.test(line)){
+                    closeList();
+                    out.push("<blockquote>"+inline(line.replace(/^\s*>\s?/,""))+"</blockquote>");
+                    continue;
+                }
+                if(/^\s*(---+|\*\*\*+|___+)\s*$/.test(line)){closeList();out.push("<hr>");continue;}
+                closeList();
+                out.push("<p>"+inline(line)+"</p>");
+            }
+            closeList();
+            if(code){out.push("<pre><code>"+esc(code.join("\n"))+"</code></pre>");}
+            return out.join("");
+        }
+        $("#ut-chatlog-q").html(md($("#ut-chatlog-q-src").val()));
+        $("#ut-chatlog-a").html(md($("#ut-chatlog-a-src").val()));
+    });
+    </script>
+<{include "$pubtemp/foot.cms"}>
