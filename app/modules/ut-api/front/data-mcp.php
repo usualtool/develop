@@ -13,6 +13,7 @@ class Data_mcp{
         $CONFIG = [
             // MCP 客户端访问令牌（Authorization: Bearer <token> 或 ?token=<token>）
             'token'           => md5((string)($config['UTCODE'] ?? '')),
+            'utcode'          => (string)($config['UTCODE'] ?? ''),
             'allowed_origins' => [],
             'max_body'        => 4194304,
             'pages'           => [
@@ -22,7 +23,7 @@ class Data_mcp{
                 ],
             ],
             'server_name'     => 'ut-api-data',
-            'server_version'  => '4.5.0',
+            'server_version'  => '4.6.0',
         ];
         @file_put_contents(dirname(__DIR__, 4).'/log/mcp-trace.log', date('c').' '.json_encode([
             'method'   => $_SERVER['REQUEST_METHOD'] ?? '',
@@ -265,7 +266,7 @@ class Data_mcp{
                 ut_respond_empty(204);
                 return false;
             }
-            if (!isset($config) || !is_array($config) || empty($config['UTCODE'])
+            if (!isset($config) || !is_array($config) || !isset($config['UTCODE']) || (string)$config['UTCODE'] === ''
                 || !class_exists('usualtool\\Lib\\Data')) {
                 $utWhy = [];
                 if (!isset($config) || !is_array($config)) {
@@ -289,6 +290,7 @@ class Data_mcp{
                     'version' => (string) $CONFIG['server_version'],
                     'php'     => PHP_VERSION,
                     'framework' => 'UT $config 已加载',
+                    'utcode_warning' => $CONFIG['utcode'] === '0' ? 'UTCODE 为默认值 0，存在安全风险，请在 .ut.config 中设置 UTCODE 后重新生效' : '',
                     'time'    => gmdate('Y-m-d H:i:s') . 'Z',
                 ]);
                 return false;
@@ -473,6 +475,173 @@ class Data_mcp{
             }
             return $text;
         }
+        // ---------- ut-video 视频生成（list_video_templates / create_video_job / get_video_job / list_video_jobs） ----------
+        function ut_video_cfg(): array{
+            $root = dirname(__DIR__, 4);
+            return [
+                // 引擎运行时目录（install-engine.php 装配目标：含 config.json 与 node_modules；vendor 内为包介质）
+                'engine'     => $root . '/runtime/ut-video/engine',
+                'jobs'       => $root . '/tmp/ut-video-jobs',
+                'max_active' => 2,
+            ];
+        }
+        function ut_video_find_node(): string{
+            $isWin = DIRECTORY_SEPARATOR === '\\';
+            $where = @shell_exec($isWin ? 'where node 2>NUL' : 'which node 2>/dev/null');
+            if (is_string($where) && $where !== '') {
+                $lines = array_filter(array_map('trim', explode("\n", str_replace("\r", '', $where))));
+                foreach ($lines as $line) {
+                    if ($line !== '' && ($isWin ? stripos($line, 'node.exe') !== false : strpos($line, '/node') !== false)) { return $line; }
+                }
+                foreach ($lines as $line) { if ($line !== '') { return $line; } }
+            }
+            return 'node';
+        }
+        function ut_video_state(array $st): string{
+            $state = (string)($st['state'] ?? '');
+            if (in_array($state, ['tts', 'generating', 'generated', 'rendering', 'encoding'], true)) { return 'running'; }
+            return $state === '' ? 'queued' : $state;
+        }
+        function ut_video_read_status(string $dir): array{
+            $raw = @file_get_contents($dir . '/status.json');
+            $st = $raw === false ? [] : json_decode($raw, true);
+            return is_array($st) ? $st : [];
+        }
+        function ut_video_log_tail(string $dir, int $tail = 40): string{
+            $raw = @file_get_contents($dir . '/render.log');
+            if ($raw === false) { return ''; }
+            $rows = explode("\n", str_replace("\r", '', trim((string)$raw)));
+            return implode("\n", array_slice($rows, -$tail));
+        }
+        function ut_video_active_count(array $cfg): int{
+            $n = 0;
+            foreach ((glob($cfg['jobs'] . '/*/status.json') ?: []) as $file) {
+                $st = json_decode((string)@file_get_contents($file), true);
+                if (is_array($st) && ut_video_state($st) === 'running') { $n++; }
+            }
+            foreach ((glob($cfg['jobs'] . '/*/job.json') ?: []) as $file) {
+                if (!is_file(dirname($file) . '/status.json') && @filemtime($file) > time() - 600) { $n++; }
+            }
+            return $n;
+        }
+        function ut_video_public_url(string $id): string{
+            global $config;
+            $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (string)($_SERVER['SERVER_PORT'] ?? '') === '443';
+            $host = (string)($_SERVER['HTTP_HOST'] ?? '');
+            $base = $host !== '' ? (($https ? 'https' : 'http') . '://' . $host) : '';
+            if ($base === '') {
+                $base = rtrim((string)($config['APPURL'] ?? ''), '/');
+            }
+            return $base === '' ? '' : $base . '/assets/upload/ai/' . rawurlencode($id) . '.mp4';
+        }
+        function ut_video_tool(array $CONFIG, string $name, array $args): array{
+            $cfg = ut_video_cfg();
+            if ($name === 'list_video_templates') {
+                $out = [];
+                foreach ((glob($cfg['engine'] . '/templates/*/template.cjs') ?: []) as $file) {
+                    $dir = dirname($file);
+                    $item = ['template' => basename($dir)];
+                    $schema = @file_get_contents($dir . '/schema.json');
+                    $item['schema'] = $schema !== false ? (json_decode($schema, true) ?: $schema) : null;
+                    $example = @file_get_contents($dir . '/example.json');
+                    $item['example'] = $example !== false ? (json_decode($example, true) ?: $example) : null;
+                    $out[] = $item;
+                }
+                return ut_text_result(ut_json($out === [] ? ['error' => '未找到视频模板'] : $out));
+            }
+            if ($name === 'create_video_job') {
+                $tpl = isset($args['template']) && is_string($args['template']) ? trim($args['template']) : '';
+                $props = isset($args['props']) && is_array($args['props']) ? $args['props'] : null;
+                if ($tpl === '' || preg_match('/^[A-Za-z0-9_-]+$/', $tpl) !== 1 || !is_dir($cfg['engine'] . '/templates/' . $tpl)) {
+                    return ut_text_result('提交失败：template 无效，请先调用 list_video_templates 获取模板名');
+                }
+                if ($props === null) {
+                    return ut_text_result('提交失败：缺少 props，请按模板 schema 构造（可参考 example）');
+                }
+                if (isset($props['narration']) && is_array($props['narration'])
+                    && (!isset($props['narration']['items']) || !is_array($props['narration']['items']))) {
+                    return ut_text_result('提交失败：props.narration.items 必须是 [{key,text}] 数组格式（对象格式会被跳过），或整个 narration 不传表示无配音');
+                }
+                $id = isset($args['id']) && is_string($args['id']) ? trim($args['id']) : '';
+                if ($id === '') { $id = 'mcp-' . date('Ymd-His') . '-' . substr(bin2hex(random_bytes(3)), 0, 5); }
+                if (preg_match('/^[A-Za-z0-9_-]{1,64}$/', $id) !== 1) {
+                    return ut_text_result('提交失败：id 仅限字母数字-下划线，长度 1-64');
+                }
+                $dir = $cfg['jobs'] . '/' . $id;
+                if (is_dir($dir)) {
+                    $state = ut_video_state(ut_video_read_status($dir));
+                    if ($state !== 'error' && $state !== 'done') {
+                        return ut_text_result('提交失败：任务 ID ' . $id . ' 已存在且仍在 ' . $state . '，请换一个 id');
+                    }
+                } elseif (!@mkdir($dir, 0755, true)) {
+                    return ut_text_result('提交失败：无法创建任务目录 ' . $dir);
+                }
+                $active = ut_video_active_count($cfg);
+                if ($active >= (int)$cfg['max_active']) {
+                    return ut_text_result('提交失败：当前已有 ' . $active . ' 个任务在运行/排队（上限 ' . $cfg['max_active'] . '），请稍后再试或先 get_video_job 查看进度');
+                }
+                @file_put_contents($dir . '/job.json', ut_json([
+                    'id'       => $id,
+                    'template' => $tpl,
+                    'props'    => $props,
+                ]));
+                $log = $dir . '/render.log';
+                @unlink($log);
+                $cmdline = '"' . ut_video_find_node() . '" "' . $cfg['engine'] . '/render-job.cjs" "' . $dir . '" >> "' . $log . '" 2>&1';
+                if (DIRECTORY_SEPARATOR === '\\') {
+                    try {
+                        $sh = new \COM('WScript.Shell');
+                        $sh->Run($cmdline, 0, false);
+                    } catch (\Throwable $e) {
+                        @pclose(@popen('start /B "" ' . $cmdline, 'r'));
+                    }
+                } else {
+                    @pclose(@popen('nohup ' . $cmdline . ' &', 'r'));
+                }
+                $queued = $active > 0 ? '（当前有 ' . $active . ' 个任务在跑，本任务将在引擎锁释放后开始）' : '';
+                return ut_text_result(ut_json([
+                    'ok'     => true,
+                    'job_id' => $id,
+                    'state'  => 'queued',
+                    'hint'   => '渲染约需 2-6 分钟，请每 20-30 秒调用 get_video_job 轮询' . $queued,
+                ]));
+            }
+            if ($name === 'get_video_job') {
+                $id = isset($args['id']) && is_string($args['id']) ? trim($args['id']) : '';
+                if ($id === '' || preg_match('/^[A-Za-z0-9_-]{1,64}$/', $id) !== 1 || !is_dir($cfg['jobs'] . '/' . $id)) {
+                    return ut_text_result('查询失败：任务不存在（id=' . $id . '）');
+                }
+                $dir = $cfg['jobs'] . '/' . $id;
+                $st = ut_video_read_status($dir);
+                $state = ut_video_state($st);
+                $out = ['job_id' => $id, 'state' => $state, 'message' => (string)($st['message'] ?? '')];
+                if ($state === 'running') { $out['log_tail'] = ut_video_log_tail($dir); }
+                if ($state === 'done') {
+                    $out['duration'] = (string)($st['duration'] ?? '');
+                    $out['public_file'] = (string)($st['publicFile'] ?? '');
+                    $out['url'] = ut_video_public_url($id);
+                    $out['output_file'] = $dir . '/output.mp4';
+                }
+                if ($state === 'error') { $out['log_tail'] = ut_video_log_tail($dir, 20); }
+                return ut_text_result(ut_json($out));
+            }
+            if ($name === 'list_video_jobs') {
+                $rows = [];
+                $files = glob($cfg['jobs'] . '/*/job.json') ?: [];
+                usort($files, fn($a, $b) => filemtime($b) <=> filemtime($a));
+                foreach (array_slice($files, 0, 20) as $file) {
+                    $st = ut_video_read_status(dirname($file));
+                    $rows[] = [
+                        'job_id'  => basename(dirname($file)),
+                        'state'   => ut_video_state($st),
+                        'message' => (string)($st['message'] ?? ''),
+                        'duration'=> (string)($st['duration'] ?? ''),
+                    ];
+                }
+                return ut_text_result(ut_json($rows));
+            }
+            throw new \RuntimeException('未知工具: ' . $name);
+        }
         function ut_tool_definitions(array $CONFIG): array{
             $defs = [];
             foreach ($CONFIG['pages'] as $page => $meta) {
@@ -543,6 +712,50 @@ class Data_mcp{
             $defs[] = [
                 'name'        => 'list_pages',
                 'description' => '列出当前 MCP 服务已支持的框架数据页面',
+                'inputSchema' => [
+                    'type'                 => 'object',
+                    'properties'           => new \stdClass(),
+                    'additionalProperties' => false,
+                ],
+            ];
+            $defs[] = [
+                'name'        => 'list_video_templates',
+                'description' => '列出 UT框架 ut-video 可用的视频模板，返回每个模板的名称、字段 schema（JSON）与示例文案，用于构造 create_video_job 的 props。注意：模板不强制 narration 字段，但成片默认需要配音——构造 props 时必须带上 narration.items=[{key,text}] 并覆盖全部场景（key 规则参考 example.json），用户未提供旁白时须自行拟写',
+                'inputSchema' => [
+                    'type'                 => 'object',
+                    'properties'           => new \stdClass(),
+                    'additionalProperties' => false,
+                ],
+            ];
+            $defs[] = [
+                'name'        => 'create_video_job',
+                'description' => '提交一个 AI 视频渲染任务（异步）。根据 list_video_templates 返回的 schema 构造 props。硬性要求：props.narration.items 必须为 [{key,text}] 数组，且 key 须覆盖全部场景（cover、每个 section、outro 各至少一条文案）；用户未提供旁白时你必须根据标题/要点自行拟写后再提交，不允许提交无配音任务（缺失将导致成片静音且不报错）。key 取值规则参考模板 example.json。返回 job_id，渲染约需 2-6 分钟，期间用 get_video_job 轮询；引擎内置锁，多任务自动排队。',
+                'inputSchema' => [
+                    'type'       => 'object',
+                    'properties' => [
+                        'template' => ['type' => 'string', 'description' => '模板名，来自 list_video_templates'],
+                        'props'    => ['type' => 'object', 'description' => '模板入参，结构与模板 schema.json 一致；narration={voice,rate,items:[{key,text}]} 必须携带且覆盖全部场景（无声任务不可提交）'],
+                        'id'       => ['type' => 'string', 'description' => '任务 ID（可选，默认 mcp-日期-随机），仅限字母数字-下划线，将作为成片文件名'],
+                    ],
+                    'required'   => ['template', 'props'],
+                    'additionalProperties' => false,
+                ],
+            ];
+            $defs[] = [
+                'name'        => 'get_video_job',
+                'description' => '查询视频渲染任务状态。state=running 时返回进度日志尾；done 时返回成片时长、文件路径与公开访问 URL；error 时返回失败原因。建议每 20-30 秒轮询一次。',
+                'inputSchema' => [
+                    'type'       => 'object',
+                    'properties' => [
+                        'id' => ['type' => 'string', 'description' => 'create_video_job 返回的任务 ID'],
+                    ],
+                    'required'   => ['id'],
+                    'additionalProperties' => false,
+                ],
+            ];
+            $defs[] = [
+                'name'        => 'list_video_jobs',
+                'description' => '列出最近的视频渲染任务及状态（最多 20 条）',
                 'inputSchema' => [
                     'type'                 => 'object',
                     'properties'           => new \stdClass(),
@@ -679,6 +892,9 @@ class Data_mcp{
                 }
                 return ut_text_result(ut_fetch($CONFIG, 'data-query'));
             }
+            if (in_array($name, ['list_video_templates', 'create_video_job', 'get_video_job', 'list_video_jobs'], true)) {
+                return ut_video_tool($CONFIG, $name, $args);
+            }
             if ($name === 'get_page') {
                 $page = isset($args['page']) && is_string($args['page']) ? trim($args['page']) : '';
             } elseif (strncmp($name, 'get_', 4) === 0) {
@@ -719,15 +935,19 @@ class Data_mcp{
                 $supported  = ['2024-11-05', '2025-03-26', '2025-06-18'];
                 $clientVer  = isset($params['protocolVersion']) ? (string) $params['protocolVersion'] : '';
                 $negotiated = in_array($clientVer, $supported, true) ? $clientVer : '2024-11-05';
-                return ut_rpc_result($id, [
+                $utInit = [
                     'protocolVersion' => $negotiated,
                     'capabilities'    => ['tools' => ['listChanged' => false]],
                     'serverInfo'      => [
                         'name'    => (string) $CONFIG['server_name'],
                         'version' => (string) $CONFIG['server_version'],
                     ],
-                    'instructions'    => '本服务提供框架数据查询与写入。调用 get_data_work 获取数据概况；查询数据用 get_data_query（table/where）；写入数据用 write_data，必须先调用 get_ticket 领取一次性票据作为 ticket 参数（5 分钟内有效），写入会在 cms_api_log 留痕；其他页面用 get_page 指定 page 名。',
-                ]);
+                    'instructions'    => '本服务提供框架数据查询写入与 AI 视频生成。数据：get_data_work 看概况；get_data_query 查白名单表（table/where）；write_data 写入，必须先 get_ticket 领一次性票据；其他页面用 get_page。视频：list_video_templates 拿模板 schema 与示例 → create_video_job 提交（narration.items 必须为 [{key,text}] 数组）→ 每 20-30 秒 get_video_job 轮询 → done 后取 url/public_file 交付；list_video_jobs 看历史任务。',
+                ];
+                if ((string) $CONFIG['utcode'] === '0') {
+                    $utInit['utcode_warning'] = 'UTCODE 为默认值 0，存在安全风险，请在 .ut.config 中设置 UTCODE 后重新生效（token 将随之变化）';
+                }
+                return ut_rpc_result($id, $utInit);
             }
             if ($method === 'tools/list') {
                 return ut_rpc_result($id, ['tools' => ut_tool_definitions($CONFIG)]);
