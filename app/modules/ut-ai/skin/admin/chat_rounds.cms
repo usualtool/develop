@@ -1,0 +1,56 @@
+<{include "$pubtemp/head.cms"}>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="<{$develop}>/"><i class="fas fa-home"></i></a></li>
+                        <li class="breadcrumb-item"><a href="<{url=>Link($module)}>">AI能力</a></li>
+                        <li class="breadcrumb-item"><a href="<{$backurl}>">工作日志</a></li>
+                        <li class="breadcrumb-item"><{$title}></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between align-items-center w-100">
+                            <div class="card-title mb-0"><i class="fas fa-comments me-1"></i> 共 <{$roundnum}> 轮对话</div>
+                            <a class="btn btn-sm btn-outline-secondary" href="<{$backurl}>"><i class="fas fa-arrow-left me-1"></i>返回列表</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <{if empty($rounds)}>
+                        <div class="text-center text-muted p-4"><i class="fas fa-inbox"></i> 未找到对话记录</div>
+                        <{else}>
+                        <{loop=>$rounds $row}>
+                        <div class="border rounded-3 p-3 mb-3">
+                            <div class="mb-2">
+                                <div class="text-muted small mb-1"><i class="fas fa-user me-1"></i>第<{$row->id}>条 · <{$row->qtime}></div>
+                                <div class="border rounded-3 p-2 bg-light"><{$row->question_html}></div>
+                            </div>
+                            <div>
+                                <div class="text-muted small mb-1"><i class="fas fa-robot me-1"></i><{$row->atime}></div>
+                                <div data-ut-md><{$row->answer_html}></div>
+                            </div>
+                        </div>
+                        <{/loop}>
+                        <{/if}>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<{include "$pubtemp/foot.cms"}>
+<script>
+(function(){
+    var els=document.querySelectorAll("[data-ut-md]");
+    for(var i=0;i<els.length;i++){
+        var t=els[i].textContent||"";
+        if(window.ut_md){
+            els[i].innerHTML=ut_md(t);
+        }else{
+            els[i].innerHTML=t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>");
+        }
+    }
+})();
+</script>

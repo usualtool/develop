@@ -50,6 +50,7 @@ DROP TABLE IF EXISTS `cms_ai_chat`;
 CREATE TABLE `cms_ai_chat` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `lb` int(11) DEFAULT 1,
+  `code` varchar(50) DEFAULT NULL,
   `uid` int(11) DEFAULT 0,
   `question` text DEFAULT NULL,
   `answer` text DEFAULT NULL,
@@ -291,5 +292,5 @@ INSERT INTO `cms_module` VALUES (6, 3, 'ut-system', '配置', 'index.php', 1, 95
 INSERT INTO `cms_module` VALUES (7, 3, 'ut-data', '数据', 'index.php', 1, 96, 1, '', '', '表管理:index.php,SQL查询:sql.php,备份还原:backup.php');
 INSERT INTO `cms_module` VALUES (8, 3, 'ut-oauth', 'OAuth', 'index.php', 1, 97, 1, '', '', '管理应用:index.php,授权记录:log.php,权限集合:role.php,用户列表:user.php');
 INSERT INTO `cms_module` VALUES (9, 3, 'ut-api', '接口', 'index.php', 1, 98, 1, '', '', '接口配置:index.php,应用密钥:app.php,票据:secret.php,在线调试:test.php,通行日志:pass.php');
-INSERT INTO `cms_module` VALUES (10, 3, 'ut-ai', 'AI能力', 'index.php', 1, 99, 1, '', '', 'AI配置:index.php,AI任务:task.php,任务日志:log.php,对话日志:chat.php');
+INSERT INTO `cms_module` VALUES (10, 3, 'ut-ai', 'AI能力', 'index.php', 1, 99, 1, '', '', 'AI配置:index.php,Agent工作台:agent.php,工作日志:chat.php,自动化任务:task.php,任务记录:log.php');
 INSERT INTO `cms_module` VALUES (11, 3, 'ut-power', '权限', 'index.php', 1, 100, 1, '', '', '角色:role.php,管理员:index.php,登陆日志:log.php');

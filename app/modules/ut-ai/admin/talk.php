@@ -33,6 +33,7 @@ class Talk{
         if(mb_strlen($message)>4000){
             $message=mb_substr($message,0,4000);
         }
+        $chatcode=preg_replace('/[^A-Za-z0-9_-]/','',substr((string)($_POST["code"]??""),0,50));
         $config=new Config();
         $cfg=$config->Get();
         $model=(string)($cfg["index_model"]??"");
@@ -80,8 +81,8 @@ class Talk{
         if($reply!==""){
             $uid=isset($_SESSION["admin_id"])?intval($_SESSION["admin_id"]):0;
             Data::ModTable("cms_ai_chat") && Data::InsertData("cms_ai_chat",array(
-                "lb"=>"?","uid"=>"?","question"=>"?","answer"=>"?","qtime"=>"?","atime"=>"?"
-            ),array(1,$uid,$message,$reply,$qtime,date("Y-m-d H:i:s")));
+                "lb"=>"?","code"=>"?","uid"=>"?","question"=>"?","answer"=>"?","qtime"=>"?","atime"=>"?"
+            ),array(1,$chatcode,$uid,$message,$reply,$qtime,date("Y-m-d H:i:s")));
         }
         $send("reply",$reply);
         $send("end");

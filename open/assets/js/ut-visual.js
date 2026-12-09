@@ -256,15 +256,35 @@ function ut_ai_chat(url) {
     box.data("ut-aichat-send", aichatsend);
     var aiHistory = [];
     var busyRow = null;
-    function aiesc(s) {
-        return $("<div>").text(s).html();
+    var aiChatCode = "";
+    var seedCode = String(box.attr("data-ut-aichat-code") || "");
+    if (seedCode !== "") {
+        aiChatCode = seedCode;
     }
-    function ut_md(s) {
-        function inline(t) {
-            t = aiesc(t);
-            t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
-            t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-            t = t.replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+    var seedHistory = String(box.attr("data-ut-aichat-history") || "");
+    if (seedHistory !== "") {
+        try {
+            var seeded = JSON.parse(seedHistory);
+            if (Object.prototype.toString.call(seeded).slice(8, -1) === "Array") {
+                aiHistory = seeded;
+            }
+        } catch (e) {}
+    }
+    function aichatcode() {
+        if (aiChatCode === "") {
+            aiChatCode = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+        }
+        return aiChatCode;
+    }
+function aiesc(s) {
+    return $("<div>").text(s).html();
+}
+function ut_md(s) {
+    function inline(t) {
+        t = aiesc(t);
+        t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
+        t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        t = t.replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
             t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
             return t;
         }
@@ -385,7 +405,8 @@ function ut_ai_chat(url) {
         var streamText = "";
         var body = new URLSearchParams({
             message: v,
-            history: JSON.stringify(aiHistory.slice(-10))
+            history: JSON.stringify(aiHistory.slice(-10)),
+            code: aichatcode()
         });
         function handleEvent(obj) {
             if (obj.event === "content") {
@@ -481,6 +502,7 @@ function ut_ai_chat(url) {
     $("#ut-aichat-clear").on("click", function() {
         aiHistory = [];
         busyRow = null;
+        aiChatCode = "";
         $("#ut-aichat").children().not("#ut-aichat-greet").remove();
     });
     if ($("#ut-aichat-input").val().trim() !== "") {

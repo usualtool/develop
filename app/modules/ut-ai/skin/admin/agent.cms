@@ -1,0 +1,157 @@
+<{include "$pubtemp/head.cms"}>
+<style>
+    #ut-agent-logs::-webkit-scrollbar,
+    #ut-agent-detail::-webkit-scrollbar,
+    #ut-aichat::-webkit-scrollbar {
+        width: 4px;
+    }
+    #ut-agent-logs::-webkit-scrollbar-button,
+    #ut-agent-detail::-webkit-scrollbar-button,
+    #ut-aichat::-webkit-scrollbar-button {
+        display: none;
+        height: 0;
+        width: 0;
+    }
+    #ut-agent-logs::-webkit-scrollbar-thumb,
+    #ut-agent-detail::-webkit-scrollbar-thumb,
+    #ut-aichat::-webkit-scrollbar-thumb {
+        background-color: #adb5bd;
+        border-radius: 2em;
+    }
+    #ut-agent-logs::-webkit-scrollbar-thumb:hover,
+    #ut-agent-detail::-webkit-scrollbar-thumb:hover {
+        background-color: #007bff;
+    }
+    #ut-agent-logs::-webkit-scrollbar-track,
+    #ut-agent-detail::-webkit-scrollbar-track,
+    #ut-aichat::-webkit-scrollbar-track {
+        background-color: transparent;
+    }
+    #ut-agent-logs::-webkit-scrollbar-corner,
+    #ut-agent-detail::-webkit-scrollbar-corner,
+    #ut-aichat::-webkit-scrollbar-corner {
+        display: none;
+    }
+</style>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="<{$develop}>/"><i class="fas fa-home"></i></a></li>
+                        <li class="breadcrumb-item"><a href="<{url=>Link($module)}>">AI能力</a></li>
+                        <li class="breadcrumb-item"><{$title}></li>
+                        <li class="breadcrumb-item"><{item=>$module,$backitem}></li>
+                    </ul>
+                </div>
+                <div class="row g-2" style="height:calc(100vh - 150px)">
+                    <div class="col-md-4 h-100">
+                        <div class="card h-100 d-flex flex-column">
+                            <div class="card-header py-2">
+                                <div class="card-title mb-0"><i class="fas fa-history me-1"></i> 最近会话</div>
+                            </div>
+                            <div id="ut-agent-logs" class="list-group list-group-flush overflow-auto flex-grow-1">
+                                <{if empty($logs)}>
+                                <div class="text-center text-muted p-4"><i class="fas fa-inbox"></i> 暂无对话记录</div>
+                                <{else}>
+                                <{loop=>$logs $row}>
+                                <a class="list-group-item list-group-item-action <{if $dkey==$row["key"]}>active<{/if}>" href="<{$row->detail_url}>">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="small text-truncate"><{$row->preview_html}></div>
+                                        <span class="badge bg-primary ms-2"><{$row->rounds}></span>
+                                    </div>
+                                    <div class="small <{if $dkey==$row["key"]}>text-white-50<{else}>text-muted<{/if}>"><{$row->atime}></div>
+                                </a>
+                                <{/loop}>
+                                <{/if}>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8 h-100">
+                        <{if $dopen}>
+                        <div class="card h-100 d-flex flex-column">
+                            <div class="card-header py-2">
+                                <div class="d-flex justify-content-between align-items-center w-100">
+                                    <div class="card-title mb-0"><i class="fas fa-file-alt me-1"></i> 会话详情 · 共 <{$roundnum}> 轮</div>
+                                    <a class="btn btn-sm btn-outline-secondary" href="<{url=>Link($module,'agent')}>"><i class="fas fa-comments me-1"></i>返回对话</a>
+                                </div>
+                            </div>
+                            <div id="ut-aichat" class="card-body p-3 overflow-auto flex-grow-1" style="min-height:0;max-height:none">
+                                <{loop=>$rounds $row}>
+                                <div class="d-flex mb-2 justify-content-end"><div class="bg-primary text-white rounded-3 px-3 py-2 small ut-aichat-bubble"><{$row->question_html}></div></div>
+                                <div class="d-flex mb-2 justify-content-start"><div class="text-body rounded-3 px-3 py-2 small ut-aichat-bubble" data-ut-md><{$row->answer_html}></div></div>
+                                <{/loop}>
+                            </div>
+                            <div class="card-footer bg-white py-2">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="ut-aichat-input" maxlength="4000" placeholder="继续本次对话…">
+                                    <button type="button" class="btn btn-primary" id="ut-aichat-send" data-ut-aichat-url="<{url=>Link("ut-ai","talk")}>" data-ut-aichat-code="<{$dcode}>" data-ut-aichat-history="<{$hist}>" onclick="ut_ai_chat(this.getAttribute('data-ut-aichat-url'))"><i class="fas fa-paper-plane me-1"></i>发送</button>
+                                </div>
+                            </div>
+                        </div>
+                        <{elseif $dview}>
+                        <div class="card h-100 d-flex flex-column">
+                            <div class="card-header py-2">
+                                <div class="d-flex justify-content-between align-items-center w-100">
+                                    <div class="card-title mb-0"><i class="fas fa-file-alt me-1"></i> 会话详情 · 共 <{$roundnum}> 轮</div>
+                                    <a class="btn btn-sm btn-outline-secondary" href="<{url=>Link($module,'agent')}>"><i class="fas fa-comments me-1"></i>返回对话</a>
+                                </div>
+                            </div>
+                            <div id="ut-agent-detail" class="card-body overflow-auto">
+                                <{loop=>$rounds $row}>
+                                <div class="border rounded-3 p-3 mb-3">
+                                    <div class="mb-2">
+                                        <div class="text-muted small mb-1"><i class="fas fa-user me-1"></i><{$row->qtime}></div>
+                                        <div class="border rounded-3 p-2 bg-light"><{$row->question_html}></div>
+                                    </div>
+                                    <div>
+                                        <div class="text-muted small mb-1"><i class="fas fa-robot me-1"></i><{$row->atime}></div>
+                                        <div data-ut-md><{$row->answer_html}></div>
+                                    </div>
+                                </div>
+                                <{/loop}>
+                            </div>
+                        </div>
+                        <{else}>
+                        <div class="card h-100 d-flex flex-column">
+                            <div class="card-header py-2">
+                                <div class="d-flex justify-content-between align-items-center w-100">
+                                    <div class="card-title mb-0"><i class="fas fa-robot"></i> AI 工作台</div>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="ut-aichat-clear"><i class="fas fa-broom me-1"></i>清空</button>
+                                </div>
+                            </div>
+                            <div id="ut-aichat" class="card-body p-3 overflow-auto flex-grow-1" style="min-height:0;max-height:none">
+                                <div id="ut-aichat-greet" class="d-flex mb-2 justify-content-start"><div class="text-body rounded-3 px-3 py-2 small ut-aichat-bubble">你好，我是 AI 工作台助手，有什么可以帮你？</div></div>
+                            </div>
+                            <div class="card-footer bg-white py-2">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="ut-aichat-input" maxlength="4000">
+                                    <button type="button" class="btn btn-primary" id="ut-aichat-send" data-ut-aichat-url="<{url=>Link("ut-ai","talk")}>" onclick="ut_ai_chat(this.getAttribute('data-ut-aichat-url'))"><i class="fas fa-paper-plane me-1"></i>发送</button>
+                                </div>
+                            </div>
+                        </div>
+                        <{/if}>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<{include "$pubtemp/foot.cms"}>
+<script>
+(function(){
+    var els=document.querySelectorAll("[data-ut-md]");
+    for(var i=0;i<els.length;i++){
+        var t=els[i].textContent||"";
+        if(window.ut_md){
+            els[i].innerHTML=ut_md(t);
+        }else{
+            els[i].innerHTML=t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>");
+        }
+    }
+    var chatbox=document.getElementById("ut-aichat");
+    if(chatbox){
+        chatbox.scrollTop=chatbox.scrollHeight;
+    }
+})();
+</script>
