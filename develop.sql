@@ -34,7 +34,6 @@ CREATE TABLE `cms_ai` (
   `index_model` varchar(100) DEFAULT NULL,
   `system_prompt` text,
   `enable_thinking` tinyint(1) DEFAULT 0,
-  `knowledge_enabled` tinyint(1) DEFAULT 0,
   `knowledge_base_url` varchar(255) DEFAULT NULL,
   `knowledge_api_key` varchar(255) DEFAULT NULL,
   `knowledge_base_ids` varchar(500) DEFAULT NULL,

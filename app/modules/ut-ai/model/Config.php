@@ -50,7 +50,6 @@ class Config{
             "index_model"=>(string)($env["INDEX_MODEL"]??""),
             "system_prompt"=>(string)($env["SYSTEM_PROMPT"]??""),
             "enable_thinking"=>!empty($env["ENABLE_THINKING"]),
-            "knowledge_enabled"=>!empty($env["KNOWLEDGE_ENABLED"]),
             "knowledge_base_url"=>(string)($env["KNOWLEDGE_BASE_URL"]??""),
             "knowledge_api_key"=>(string)($env["KNOWLEDGE_API_KEY"]??""),
             "knowledge_base_ids"=>$ids,
@@ -77,7 +76,6 @@ class Config{
             "index_model"=>"INDEX_MODEL",
             "system_prompt"=>"SYSTEM_PROMPT",
             "enable_thinking"=>"ENABLE_THINKING",
-            "knowledge_enabled"=>"KNOWLEDGE_ENABLED",
             "knowledge_base_url"=>"KNOWLEDGE_BASE_URL",
             "knowledge_api_key"=>"KNOWLEDGE_API_KEY",
             "knowledge_base_ids"=>"KNOWLEDGE_BASE_IDS",
@@ -91,7 +89,7 @@ class Config{
             "image_model"=>"IMAGE_MODEL",
             "image_size"=>"IMAGE_SIZE"
         );
-        $checks=array("enable_thinking","knowledge_enabled","knowledge_enable_rerank","knowledge_enable_thinking");
+        $checks=array("enable_thinking","knowledge_enable_rerank","knowledge_enable_thinking");
         $files=array($this->EnvPath(),$this->RootPath());
         $current=$this->Effective();
         $ok=true;
@@ -123,7 +121,7 @@ class Config{
         return $ok;
     }
     private function Normalize($field,$value){
-        if(in_array($field,array("enable_thinking","knowledge_enabled","knowledge_enable_rerank","knowledge_enable_thinking"),true)){
+        if(in_array($field,array("enable_thinking","knowledge_enable_rerank","knowledge_enable_thinking"),true)){
             return empty($value)?"0":"1";
         }
         if($field==="knowledge_top_k" || $field==="knowledge_top_n"){
@@ -161,7 +159,6 @@ class Config{
             "index_model"=>(string)($env["INDEX_MODEL"]??""),
             "system_prompt"=>(string)($env["SYSTEM_PROMPT"]??""),
             "enable_thinking"=>($env["ENABLE_THINKING"]??"")==="1"?1:0,
-            "knowledge_enabled"=>($env["KNOWLEDGE_ENABLED"]??"")==="1"?1:0,
             "knowledge_base_url"=>(string)($env["KNOWLEDGE_BASE_URL"]??""),
             "knowledge_api_key"=>(string)($env["KNOWLEDGE_API_KEY"]??""),
             "knowledge_base_ids"=>(string)($env["KNOWLEDGE_BASE_IDS"]??""),

@@ -103,15 +103,6 @@
                                     <div class="col-md-6 mb-3">
                                         <div class="form-check">
                                             <label class="form-check-label">
-                                                <input type="hidden" name="knowledge_enabled" value="0">
-                                                <input class="form-check-input" type="checkbox" name="knowledge_enabled" value="1" <{if $config["knowledge_enabled"]}>checked<{/if}>>
-                                                <span class="form-check-label">启用知识库</span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <div class="form-check">
-                                            <label class="form-check-label">
                                                 <input type="hidden" name="knowledge_enable_rerank" value="0">
                                                 <input class="form-check-input" type="checkbox" name="knowledge_enable_rerank" value="1" <{if $config["knowledge_enable_rerank"]}>checked<{/if}>>
                                                 <span class="form-check-label">启用重排序</span>
