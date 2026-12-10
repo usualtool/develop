@@ -11,6 +11,10 @@ class Talk{
         if(session_status()===PHP_SESSION_ACTIVE){
             session_write_close();
         }
+        // 工具链路（写文章/生图/视频）耗时可能远超默认 30 秒，取消执行时限
+        set_time_limit(0);
+        // 客户端中断后继续完成工具执行与日志落库
+        ignore_user_abort(true);
         header('Content-Type: text/event-stream;charset=utf-8');
         header('Cache-Control: no-cache');
         header('X-Accel-Buffering: no');
@@ -77,8 +81,8 @@ class Talk{
             if($event==="content"||$event==="error"||$event==="busy"||$event==="thinking"){
                 $send($event,$payload);
             }
-        },5);
-        if($reply!==""){
+        },10);
+        if(trim($reply)!==""){
             $uid=isset($_SESSION["admin_id"])?intval($_SESSION["admin_id"]):0;
             Data::ModTable("cms_ai_chat") && Data::InsertData("cms_ai_chat",array(
                 "lb"=>"?","code"=>"?","uid"=>"?","question"=>"?","answer"=>"?","qtime"=>"?","atime"=>"?"

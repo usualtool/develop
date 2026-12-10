@@ -8,7 +8,7 @@ CREATE TABLE `cms_admin` (
   `avatar` varchar(250) DEFAULT NULL,
   `addtime` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_admin_log`;
 CREATE TABLE `cms_admin_log` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -16,14 +16,14 @@ CREATE TABLE `cms_admin_log` (
   `ip` varchar(50) NOT NULL,
   `logintime` datetime NOT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_admin_role`;
 CREATE TABLE `cms_admin_role` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `role` varchar(50) NOT NULL,
   `module` text DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_ai`;
 CREATE TABLE `cms_ai` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -45,7 +45,7 @@ CREATE TABLE `cms_ai` (
   `addtime` datetime DEFAULT NULL,
   `updatetime` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_ai_chat`;
 CREATE TABLE `cms_ai_chat` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -57,7 +57,7 @@ CREATE TABLE `cms_ai_chat` (
   `qtime` datetime DEFAULT NULL,
   `atime` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_ai_task`;
 CREATE TABLE `cms_ai_task` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -85,7 +85,7 @@ CREATE TABLE `cms_ai_task` (
   PRIMARY KEY (`id`),
   KEY `state` (`state`),
   KEY `createtime` (`createtime`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_ai_log`;
 CREATE TABLE `cms_ai_log` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -101,7 +101,7 @@ CREATE TABLE `cms_ai_log` (
   PRIMARY KEY (`id`),
   KEY `task_id` (`task_id`),
   KEY `addtime` (`addtime`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_api`;
 CREATE TABLE `cms_api` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -111,7 +111,7 @@ CREATE TABLE `cms_api` (
   `protect` text,
   PRIMARY KEY (`id`),
   UNIQUE KEY `id` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_api_app`;
 CREATE TABLE `cms_api_app` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -124,7 +124,7 @@ CREATE TABLE `cms_api_app` (
   `addtime` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `appid` (`appid`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_api_nonce`;
 CREATE TABLE `cms_api_nonce` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -137,7 +137,7 @@ CREATE TABLE `cms_api_nonce` (
   UNIQUE KEY `appid_nonce` (`appid`,`nonce`),
   KEY `addtime` (`addtime`),
   KEY `ip_addtime` (`ip`,`addtime`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_api_secret`;
 CREATE TABLE `cms_api_secret` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -150,7 +150,7 @@ CREATE TABLE `cms_api_secret` (
   UNIQUE KEY `secret` (`secret`),
   KEY `addtime` (`addtime`),
   KEY `ip_addtime` (`ip`,`addtime`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_api_log`;
 CREATE TABLE `cms_api_log` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -164,7 +164,7 @@ CREATE TABLE `cms_api_log` (
   PRIMARY KEY (`id`),
   KEY `addtime` (`addtime`),
   KEY `act` (`act`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_module`;
 CREATE TABLE `cms_module` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -179,7 +179,7 @@ CREATE TABLE `cms_module` (
   `befoitem` varchar(250) DEFAULT NULL,
   `backitem` varchar(250) DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_plugin`;
 CREATE TABLE `cms_plugin` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -190,7 +190,7 @@ CREATE TABLE `cms_plugin` (
   `ver` varchar(10) DEFAULT NULL,
   `description` text,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_template`;
 CREATE TABLE `cms_template` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -200,14 +200,14 @@ CREATE TABLE `cms_template` (
   `makefront` int(11) DEFAULT '0',
   `makeadmin` int(11) DEFAULT '0',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_update`;
 CREATE TABLE `cms_update` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `updateid` int(11) DEFAULT NULL,
   `updatetime` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `oauth_clients`;
 CREATE TABLE `oauth_clients` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -218,7 +218,7 @@ CREATE TABLE `oauth_clients` (
   `grant_types` varchar(80) DEFAULT 'authorization_code',
   `scope` varchar(250) DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `oauth_access_tokens`;
 CREATE TABLE `oauth_access_tokens` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -228,7 +228,7 @@ CREATE TABLE `oauth_access_tokens` (
   `expires` timestamp NULL DEFAULT NULL,
   `scope` varchar(250) DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `oauth_authorization_codes`;
 CREATE TABLE `oauth_authorization_codes` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -242,7 +242,7 @@ CREATE TABLE `oauth_authorization_codes` (
   `code_challenge` varchar(128) DEFAULT NULL,
   `code_challenge_method` varchar(128) DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `oauth_refresh_tokens`;
 CREATE TABLE `oauth_refresh_tokens` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -252,7 +252,7 @@ CREATE TABLE `oauth_refresh_tokens` (
   `expires` timestamp NULL DEFAULT NULL,
   `scope` varchar(250) DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `oauth_users`;
 CREATE TABLE `oauth_users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,  
@@ -262,7 +262,7 @@ CREATE TABLE `oauth_users` (
   `email` varchar(80) DEFAULT NULL,
   `addtime` datetime NOT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `oauth_scopes`;
 CREATE TABLE `oauth_scopes` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -271,7 +271,7 @@ CREATE TABLE `oauth_scopes` (
   `dbtable` varchar(50) DEFAULT NULL,
   `is_default` int(11) DEFAULT '0',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `oauth_jwt`;
 CREATE TABLE `oauth_jwt` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -279,7 +279,7 @@ CREATE TABLE `oauth_jwt` (
   `subject` varchar(80) DEFAULT NULL,
   `public_key` text DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 INSERT INTO `cms_admin` VALUES (1, 0, 1, 'admin', '$2y$12$IXiotxHNFPNDQ3c.tdyvPumkb9W1d1Lr5N7ZDxWgX2cVlBx5n554W', '/assets/images/noimage.png', '2021-08-08 00:00:00');
 INSERT INTO `cms_admin_role` VALUES (1, '超级管理', 'ut-frame,ut-module,ut-plugin,ut-template,ut-cac,ut-system,ut-data,ut-oauth,ut-api,ut-ai,ut-power');
 INSERT INTO `cms_api` VALUES (1,NULL,NULL,NULL,'password');
