@@ -509,3 +509,19 @@ function ut_md(s) {
         box.data("ut-aichat-send")();
     }
 }
+// 回车直接发送：未初始化时先走 ut_ai_chat 初始化（输入非空会立即发送），已初始化时由内部回车监听负责
+$(function() {
+    var input = $("#ut-aichat-input");
+    var send = $("#ut-aichat-send");
+    if (input.length === 0 || send.length === 0) {
+        return;
+    }
+    input.on("keydown", function(e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            if (send.data("ut-aichat-init") !== 1) {
+                ut_ai_chat(send.attr("data-ut-aichat-url") || "");
+            }
+        }
+    });
+});
