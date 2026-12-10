@@ -27,6 +27,9 @@
                                 <a class="nav-link" data-bs-toggle="tab" href="#tab-image" role="tab">生图配置</a>
                             </li>
                             <li class="nav-item">
+                                <a class="nav-link" data-bs-toggle="tab" href="#tab-tts" role="tab">语音配置</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link" data-bs-toggle="tab" href="#tab-rag" role="tab">RAG 配置</a>
                             </li>
                         </ul>
@@ -96,6 +99,33 @@
                                         <label>默认图片尺寸</label>
                                         <input type="text" name="image_size" class="form-control" value="<{$config->image_size}>" placeholder="1024x1024">
                                     </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="tab-tts" role="tabpanel">
+                                <div class="alert alert-info py-2">OpenAI 兼容协议（/audio/speech）</div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label>语音合成接口地址</label>
+                                        <input type="text" name="tts_base_url" id="tts_base_url" class="form-control" value="<{$config->tts_base_url}>" placeholder="https://api.siliconflow.cn/v1">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label>语音合成 API Key</label>
+                                        <input type="text" name="tts_api_key" class="form-control" value="<{$config->tts_api_key}>">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label>语音合成模型</label>
+                                        <input type="text" name="tts_model" id="tts_model" class="form-control" value="<{$config->tts_model}>" placeholder="gpt-4o-mini-tts">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label>默认音色</label>
+                                        <input type="text" name="tts_voice" id="tts_voice" class="form-control" value="<{$config->tts_voice}>" placeholder="alloy">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label>可用音色清单（可选，配音筛选）</label>
+                                    <textarea name="tts_voices" class="form-control" rows="3"><{$config->tts_voices}></textarea>
                                 </div>
                             </div>
                             <div class="tab-pane fade" id="tab-rag" role="tabpanel">

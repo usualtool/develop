@@ -1,12 +1,16 @@
 {
     "name":             "usualtool/develop",
     "description":      "UsualTool Framework visualization development kit.",
-    "keywords":         ["UTDev", "UT Develop", "UT Framework"],
+    "keywords":         ["UTDev","UT Develop","UT框架","UsualTool Framework","UTFramework"],
     "homepage":         "https://github.com/usualtool",
     "license":          "proprietary",
     "authors": [{
         "name":         "Huang Hui",
         "email":        "usualtool@qq.com"
     }],
-    "require": {}
+    "require": {},
+    "scripts": {
+        "post-install-cmd": "php usualtool composer",
+        "post-update-cmd": "php usualtool composer"
+    }
 }

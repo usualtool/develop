@@ -63,6 +63,11 @@ class Config{
             "image_api_key"=>(string)($env["IMAGE_API_KEY"]??""),
             "image_model"=>(string)($env["IMAGE_MODEL"]??"cogview-3-flash"),
             "image_size"=>(string)($env["IMAGE_SIZE"]??"1024x1024"),
+            "tts_base_url"=>(string)($env["TTS_BASE_URL"]??""),
+            "tts_api_key"=>(string)($env["TTS_API_KEY"]??""),
+            "tts_model"=>(string)($env["TTS_MODEL"]??"gpt-4o-mini-tts"),
+            "tts_voice"=>(string)($env["TTS_VOICE"]??"alloy"),
+            "tts_voices"=>(string)($env["TTS_VOICES"]??""),
             "env_file"=>$this->EnvPath(),
             "missing"=>UAiLib::EnvMissing($env)
         );
@@ -87,7 +92,12 @@ class Config{
             "image_base_url"=>"IMAGE_BASE_URL",
             "image_api_key"=>"IMAGE_API_KEY",
             "image_model"=>"IMAGE_MODEL",
-            "image_size"=>"IMAGE_SIZE"
+            "image_size"=>"IMAGE_SIZE",
+            "tts_base_url"=>"TTS_BASE_URL",
+            "tts_api_key"=>"TTS_API_KEY",
+            "tts_model"=>"TTS_MODEL",
+            "tts_voice"=>"TTS_VOICE",
+            "tts_voices"=>"TTS_VOICES"
         );
         $checks=array("enable_thinking","knowledge_enable_rerank","knowledge_enable_thinking");
         $files=array($this->EnvPath(),$this->RootPath());
@@ -117,7 +127,6 @@ class Config{
                 }
             }
         }
-        $this->Mirror($this->Effective());
         return $ok;
     }
     private function Normalize($field,$value){
@@ -149,52 +158,5 @@ class Config{
             return implode(",",array_values(array_filter(array_map("trim",$value),'strlen')));
         }
         return implode(",",array_values(array_filter(array_map("trim",explode(",",(string)$value)),'strlen')));
-    }
-    private function Mirror($env){
-        $row=array(
-            "upstream_base_url"=>(string)($env["UPSTREAM_BASE_URL"]??""),
-            "upstream_api_key"=>(string)($env["UPSTREAM_API_KEY"]??""),
-            "my_api_key"=>(string)($env["MY_API_KEY"]??""),
-            "allowed_models"=>(string)($env["ALLOWED_MODELS"]??""),
-            "index_model"=>(string)($env["INDEX_MODEL"]??""),
-            "system_prompt"=>(string)($env["SYSTEM_PROMPT"]??""),
-            "enable_thinking"=>($env["ENABLE_THINKING"]??"")==="1"?1:0,
-            "knowledge_base_url"=>(string)($env["KNOWLEDGE_BASE_URL"]??""),
-            "knowledge_api_key"=>(string)($env["KNOWLEDGE_API_KEY"]??""),
-            "knowledge_base_ids"=>(string)($env["KNOWLEDGE_BASE_IDS"]??""),
-            "knowledge_top_k"=>intval($env["KNOWLEDGE_TOP_K"]??0),
-            "knowledge_top_n"=>intval($env["KNOWLEDGE_TOP_N"]??0),
-            "knowledge_enable_rerank"=>($env["KNOWLEDGE_ENABLE_RERANK"]??"")==="1"?1:0,
-            "knowledge_model"=>(string)($env["KNOWLEDGE_MODEL"]??""),
-            "knowledge_enable_thinking"=>($env["KNOWLEDGE_ENABLE_THINKING"]??"")==="1"?1:0,
-            "updatetime"=>date("Y-m-d H:i:s")
-        );
-        $exists=Data::QueryData("cms_ai","id","id=?","","1",array(1))["querydata"];
-        if(!empty($exists)){
-            $row["id"]=1;
-            $values=$this->Values($row);
-            $values[]=1;
-            return Data::UpdateData("cms_ai",$this->Slots($row),"id=?",$values);
-        }
-        $row["addtime"]=date("Y-m-d H:i:s");
-        return Data::InsertData("cms_ai",$this->Slots($row),$this->Values($row));
-    }
-    private function Slots($row){
-        $slots=array();
-        foreach($row as $key=>$value){
-            if($key!=="id"){
-                $slots[$key]="?";
-            }
-        }
-        return $slots;
-    }
-    private function Values($row){
-        $values=array();
-        foreach($row as $key=>$value){
-            if($key!="id"){
-                $values[]=$value;
-            }
-        }
-        return $values;
     }
 }
