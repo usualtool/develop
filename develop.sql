@@ -86,6 +86,19 @@ CREATE TABLE `cms_ai_log` (
   KEY `task_id` (`task_id`),
   KEY `addtime` (`addtime`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
+DROP TABLE IF EXISTS `cms_ai_memory`;
+CREATE TABLE `cms_ai_memory` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `kind` varchar(16) NOT NULL DEFAULT 'lesson',
+  `content` varchar(200) NOT NULL,
+  `source` varchar(64) NOT NULL DEFAULT '',
+  `hits` int(11) NOT NULL DEFAULT '1',
+  `state` tinyint(1) NOT NULL DEFAULT '1',
+  `addtime` datetime DEFAULT NULL,
+  `lasttime` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `kind` (`kind`,`state`,`hits`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_api`;
 CREATE TABLE `cms_api` (
   `id` int(11) NOT NULL AUTO_INCREMENT,

@@ -82,6 +82,8 @@ class Talk{
                 $send($event,$payload);
             }
         },10);
+        // 用户纠错兜底沉淀：AI 已通过 record_feedback 主动记录时自动跳过，避免重复
+        UAiLib::FeedbackCapture($messages);
         if(trim($reply)!==""){
             $uid=isset($_SESSION["admin_id"])?intval($_SESSION["admin_id"]):0;
             Data::ModTable("cms_ai_chat") && Data::InsertData("cms_ai_chat",array(
