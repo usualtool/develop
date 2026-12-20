@@ -383,6 +383,17 @@ a, a:hover {
 .ut-no-caret::after {
 	content: none;
 }
+
+.ut-upload > button {
+	border:1px solid #dddddd !important;
+	background-image: url(/assets/images/upload.png);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 80px 80px;
+	width: 80px;
+	height: 80px;
+}
+
 @media (min-width: 768px) {
 	main > .container-fluid {
 		padding-right: 0;
