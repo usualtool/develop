@@ -47,7 +47,7 @@
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="<{$admin_user}>">
-                            <img src="<{$admin_avatar}>" alt="" class="rounded-circle me-1" width="28" height="28">
+                            <i class="fa fa-user-cog"></i>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
                             <li><div class="dropdown-item-text"><strong><{$admin_user}></strong><br><small class="text-muted"><{$admin_role}><br>IP: <{inc=>GetIp()}></small></div></li>
