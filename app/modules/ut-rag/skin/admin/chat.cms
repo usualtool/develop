@@ -1,0 +1,138 @@
+<{include "$pubtemp/head.cms"}>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="<{$develop}>/"><i class="fas fa-home"></i></a></li>
+                        <li class="breadcrumb-item"><a href="<{url=>Link($module)}>">知识库</a></li>
+                        <li class="breadcrumb-item"><{$title}></li>
+                        <li class="breadcrumb-item"><{item=>$module,$backitem}></li>
+                    </ul>
+                </div>
+                <{if !$ready}>
+                <div class="alert alert-warning">请先在 <a href="<{url=>Link($module)}>">知识库配置</a> 中填写接口地址、API Key 与对话模型。</div>
+                <{/if}>
+                <div class="card">
+                    <div class="card-body">
+                        <div id="rag-msgs" class="rag-msgs mb-3" style="overflow-y:auto;"></div>
+                        <form id="rag-form" class="input-group">
+                            <input type="text" id="rag-input" class="form-control" placeholder="输入问题，回车发送" autocomplete="off" <{if !$ready}>disabled<{/if}>>
+                            <button type="submit" class="btn btn-primary" <{if !$ready}>disabled<{/if}>>发送</button>
+                        </form>
+                        <div class="text-muted small mt-2" id="rag-sources"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <style>
+    .rag-msgs .msg{max-width:86%;width:fit-content;padding:.5rem .85rem;border-radius:.75rem;margin-bottom:.6rem;white-space:pre-wrap;word-break:break-word}
+    .rag-msgs .msg-q{background:#0d6efd;color:#fff;margin-left:auto}
+    .rag-msgs .msg-a{background:#f1f3f5}
+    .rag-msgs .msg-err{background:#fff3cd;color:#664d03}
+    </style>
+    <script>
+    (function(){
+        var box=document.getElementById('rag-msgs');
+        var form=document.getElementById('rag-form');
+        var input=document.getElementById('rag-input');
+        var srcBox=document.getElementById('rag-sources');
+        var streamUrl="<{url=>Link($module,'chat','do=stream')}>";
+        function add(cls,text){
+            var d=document.createElement('div');
+            d.className='msg '+cls;
+            d.textContent=text;
+            box.appendChild(d);
+            box.scrollTop=box.scrollHeight;
+            return d;
+        }
+        function inlineMd(t){
+            return t.replace(/`([^`]+)`/g,'<code class="bg-light px-1 rounded">$1</code>')
+                .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+                .replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>')
+                .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+        }
+        function renderMd(src){
+            var s=src.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            var blocks=[];
+            s=s.replace(/```([\s\S]*?)```/g,function(_,code){
+                blocks.push('<pre class="bg-dark text-light p-2 rounded mb-2"><code>'+code.replace(/^\n/,'')+'</code></pre>');
+                return '\u0000B'+(blocks.length-1)+'\u0000';
+            });
+            var lines=s.split('\n'),out=[],inList=false;
+            for(var i=0;i<lines.length;i++){
+                var line=lines[i],m=line.match(/^\s*([-*+]|\d+\.)\s+(.*)$/);
+                if(m){
+                    if(!inList){out.push('<ul class="ps-3 mb-2">');inList=true;}
+                    out.push('<li>'+inlineMd(m[2])+'</li>');
+                }else{
+                    if(inList){out.push('</ul>');inList=false;}
+                    var h=line.match(/^(#{1,6})\s+(.*)$/);
+                    if(h){
+                        var lv=h[1].length;
+                        out.push('<h'+lv+' class="h'+Math.min(lv,5)+' mb-2">'+inlineMd(h[2])+'</h'+lv+'>');
+                    }else if(line.trim()!==''){
+                        out.push('<p class="mb-2">'+inlineMd(line)+'</p>');
+                    }
+                }
+            }
+            if(inList)out.push('</ul>');
+            return out.join('').replace(/\u0000B(\d+)\u0000/g,function(_,n){return blocks[+n];});
+        }
+        function fit(){
+            if(!box)return;
+            var top=box.getBoundingClientRect().top;
+            var h=window.innerHeight-top-(form.offsetHeight||0)-(srcBox.offsetHeight?srcBox.offsetHeight+8:0)-52;
+            box.style.height=Math.max(240,h)+"px";
+            var over=document.documentElement.scrollHeight-window.innerHeight;
+            if(over>0){box.style.height=Math.max(240,box.offsetHeight-over)+"px";}
+        }
+        fit();
+        window.addEventListener('resize',fit);
+        form.addEventListener('submit',function(e){
+            e.preventDefault();
+            var q=input.value.trim();
+            if(!q)return;
+            input.value='';
+            add('msg-q',q);
+            var a=add('msg-a','');
+            a.innerHTML='<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>思考中…';
+            var got=false,raw='';
+            srcBox.textContent='';
+            var fd=new FormData();
+            fd.append('message',q);
+            fetch(streamUrl,{method:'POST',body:fd}).then(function(res){
+                var reader=res.body.getReader();
+                var dec=new TextDecoder();
+                var buf='';
+                function step(){
+                    reader.read().then(function(r){
+                        if(r.done){
+                            if(!got)a.textContent='（无回答）';
+                            else a.innerHTML=renderMd(raw);
+                            return;
+                        }
+                        buf+=dec.decode(r.value,{stream:true});
+                        var parts=buf.split('\n\n');
+                        buf=parts.pop();
+                        parts.forEach(function(block){
+                            block.split('\n').forEach(function(line){
+                                if(line.indexOf('data:')!==0)return;
+                                var obj;
+                                try{obj=JSON.parse(line.slice(5));}catch(e){return;}
+                                if(obj.event==='delta'){if(!got){got=true;a.innerHTML='';}raw+=obj.text;a.innerHTML=renderMd(raw);box.scrollTop=box.scrollHeight;}
+                                if(obj.event==='error'){if(!got){got=true;a.innerHTML='';}add('msg-err',obj.text);}
+                                if(obj.event==='sources'){srcBox.textContent='引用来源：'+obj.text;fit();}
+                            });
+                        });
+                        step();
+                    });
+                }
+                step();
+            }).catch(function(){a.textContent='请求失败';});
+        });
+    })();
+    </script>
+<{include "$pubtemp/foot.cms"}>

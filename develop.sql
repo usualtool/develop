@@ -188,6 +188,41 @@ CREATE TABLE `cms_plugin` (
   `description` text,
   PRIMARY KEY (`id`),
   UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
+DROP TABLE IF EXISTS `cms_rag`;
+CREATE TABLE `cms_rag` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `api_base` varchar(200) DEFAULT '',
+  `api_key` varchar(200) DEFAULT '',
+  `embed_model` varchar(100) DEFAULT '',
+  `chat_model` varchar(100) DEFAULT '',
+  `dim` int(11) DEFAULT 2048,
+  `db_path` varchar(255) DEFAULT '',
+  `top_k` int(11) DEFAULT 5,
+  `chunk_size` int(11) DEFAULT 512,
+  `overlap` int(11) DEFAULT 64,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
+DROP TABLE IF EXISTS `cms_rag_log`;
+CREATE TABLE `cms_rag_log` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `question` text,
+  `answer` text,
+  `sources` varchar(500) DEFAULT '',
+  `ip` varchar(100) DEFAULT '',
+  `addtime` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `addtime` (`addtime`),
+  KEY `ip_addtime` (`ip`,`addtime`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
+DROP TABLE IF EXISTS `cms_rag_white`;
+CREATE TABLE `cms_rag_white` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `ip` varchar(100) NOT NULL DEFAULT '',
+  `note` varchar(200) DEFAULT '',
+  `addtime` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `ip` (`ip`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 DROP TABLE IF EXISTS `cms_template`;
 CREATE TABLE `cms_template` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -279,8 +314,8 @@ CREATE TABLE `oauth_jwt` (
   UNIQUE KEY `id` (`id`)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 INSERT INTO `cms_admin` VALUES (1, 0, 1, 'admin', '$2y$12$IXiotxHNFPNDQ3c.tdyvPumkb9W1d1Lr5N7ZDxWgX2cVlBx5n554W', '/assets/images/noimage.png', '2021-08-08 00:00:00');
 INSERT INTO `cms_admin_role` VALUES (1, '超级管理', 'ut-frame,ut-module,ut-plugin,ut-template,ut-cac,ut-system,ut-data,ut-oauth,ut-api,ut-ai,ut-power');
-INSERT INTO `cms_api` VALUES (1,NULL,NULL,NULL,'password');
-INSERT INTO `cms_module` VALUES (1, 3, 'ut-frame', 'UT公共模块', 'index.php', 1, 90, 0, '', NULL, NULL);
+INSERT INTO `cms_api` VALUES (1, '', '', '', 'password');
+INSERT INTO `cms_module` VALUES (1, 3, 'ut-frame', 'UT公共模块', 'index.php', 1, 90, 0, '', '', '');
 INSERT INTO `cms_module` VALUES (2, 3, 'ut-module', '模块', 'index.php', 1, 91, 1, '', '', '模块市场:module.php,管理模块:index.php');
 INSERT INTO `cms_module` VALUES (3, 3, 'ut-plugin', '插件', 'index.php', 1, 92, 1, '', '', '插件市场:plugin.php,管理插件:index.php');
 INSERT INTO `cms_module` VALUES (4, 3, 'ut-template', '模板', 'index.php', 1, 93, 1, '', '', '模板市场:template.php,创建模板:template_creat.php,管理模板:index.php');
@@ -290,4 +325,5 @@ INSERT INTO `cms_module` VALUES (7, 3, 'ut-data', '数据', 'index.php', 1, 96, 
 INSERT INTO `cms_module` VALUES (8, 3, 'ut-oauth', 'OAuth', 'index.php', 1, 97, 1, '', '', '管理应用:index.php,授权记录:log.php,权限集合:role.php,用户列表:user.php');
 INSERT INTO `cms_module` VALUES (9, 3, 'ut-api', '接口', 'index.php', 1, 98, 1, '', '', '接口配置:index.php,应用密钥:app.php,票据:secret.php,在线调试:test.php,通行日志:pass.php');
 INSERT INTO `cms_module` VALUES (10, 3, 'ut-ai', 'AI能力', 'index.php', 1, 99, 1, '', '', 'AI配置:index.php,Agent工作台:agent.php,工作日志:chat.php,自动化任务:task.php,任务记录:log.php,记忆管理:memory.php');
-INSERT INTO `cms_module` VALUES (11, 3, 'ut-power', '权限', 'index.php', 1, 100, 1, '', '', '角色:role.php,管理员:index.php,登陆日志:log.php');
+INSERT INTO `cms_module` VALUES (11, 3, 'ut-rag', '知识库', 'index.php', 1, 99, 1, '', '', '知识库配置:index.php,文档管理:doc.php,访问白名单:white.php,对话测试:chat.php,问答记录:log.php');
+INSERT INTO `cms_module` VALUES (12, 3, 'ut-power', '权限', 'index.php', 1, 100, 1, '', '', '角色:role.php,管理员:index.php,登陆日志:log.php');

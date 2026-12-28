@@ -1,0 +1,62 @@
+<{include "$pubtemp/head.cms"}>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="<{$develop}>/"><i class="fas fa-home"></i></a></li>
+                        <li class="breadcrumb-item"><a href="<{url=>Link($module)}>">知识库</a></li>
+                        <li class="breadcrumb-item"><{$title}></li>
+                        <li class="breadcrumb-item"><{item=>$module,$backitem}></li>
+                    </ul>
+                </div>
+                <form method="post" action="<{url=>Link($module,'','do=save')}>">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>接口地址（OpenAI 兼容，含 /v1）</label>
+                                <input type="text" name="api_base" class="form-control" value="<{$config->api_base}>" placeholder="https://api.example.com/v1">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>API Key</label>
+                                <input type="text" name="api_key" class="form-control" value="<{$config->api_key}>">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Embedding 模型</label>
+                                <input type="text" name="embed_model" class="form-control" value="<{$config->embed_model}>">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>对话模型</label>
+                                <input type="text" name="chat_model" class="form-control" value="<{$config->chat_model}>">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label>向量维度（建库后不可更改）</label>
+                                <input type="number" name="dim" class="form-control" value="<{$config->dim}>">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label>检索条数 Top-K</label>
+                                <input type="number" name="top_k" class="form-control" value="<{$config->top_k}>">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label>分块大小（字符）</label>
+                                <input type="number" name="chunk_size" class="form-control" value="<{$config->chunk_size}>">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label>分块重叠（字符）</label>
+                                <input type="number" name="overlap" class="form-control" value="<{$config->overlap}>">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">保存配置</button>
+                    </div>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+<{include "$pubtemp/foot.cms"}>

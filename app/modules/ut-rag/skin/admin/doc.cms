@@ -1,0 +1,60 @@
+<{include "$pubtemp/head.cms"}>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="h4 mb-0"><{$title}></h4>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="<{$develop}>/"><i class="fas fa-home"></i></a></li>
+                        <li class="breadcrumb-item"><a href="<{url=>Link($module)}>">知识库</a></li>
+                        <li class="breadcrumb-item"><{$title}></li>
+                        <li class="breadcrumb-item"><{item=>$module,$backitem}></li>
+                    </ul>
+                </div>
+                <{if $vecerr!=""}>
+                <div class="alert alert-warning"><{$vecerr}></div>
+                <{/if}>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <form method="post" action="<{url=>Link($module,'doc','do=upload')}>" enctype="multipart/form-data" class="row g-3 align-items-end">
+                            <div class="col-md-6">
+                                <label>上传文档入库（md / txt / docx / pdf）</label>
+                                <input type="file" name="docfile" class="form-control" accept=".md,.txt,.docx,.pdf" required>
+                            </div>
+                            <div class="col-md-3">
+                                <button type="submit" class="btn btn-primary w-100">上传并入库</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>来源文档</th>
+                                    <th>向量块数</th>
+                                    <th class="text-end">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <{loop=>$sources $row}>
+                                <tr>
+                                    <td><{$row->source}></td>
+                                    <td><{$row->chunks}></td>
+                                    <td class="text-end">
+                                        <a href="<{url=>Link($module,'doc','do=del&source='.$row['source'])}>" class="btn btn-sm btn-outline-danger" onclick="return confirm('确定删除该来源的全部向量块？')">删除</a>
+                                    </td>
+                                </tr>
+                                <{/loop}>
+                                <{if empty($sources)}>
+                                <tr><td colspan="3" class="text-center text-muted py-4">暂无文档，先上传入库</td></tr>
+                                <{/if}>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<{include "$pubtemp/foot.cms"}>
