@@ -31,8 +31,8 @@
                                 <tbody>
                                     <{loop=>$logs $row}>
                                     <tr>
-                                        <td><{$row->id}></td>
-                                        <td>
+                                        <td class="small"><{$row->id}></td>
+                                        <td class="small">
                                             <div class="rag-1line" style="max-width:300px"><{php=>echo htmlspecialchars(return=>$row["question"],ENT_QUOTES);}></div>
                                             <div class="d-none rag-data">
                                                 <div class="rag-d-t"><{php=>echo htmlspecialchars(return=>$row["addtime"],ENT_QUOTES);}></div>
@@ -41,9 +41,9 @@
                                                 <div class="rag-d-a"><{php=>echo htmlspecialchars(return=>$row["answer"],ENT_QUOTES);}></div>
                                             </div>
                                         </td>
-                                        <td><div class="rag-1line" style="max-width:460px"><{php=>echo htmlspecialchars(return=>$row["answer"],ENT_QUOTES);}></div></td>
+                                        <td class="small"><div class="rag-1line" style="max-width:460px"><{php=>echo htmlspecialchars(return=>$row["answer"],ENT_QUOTES);}></div></td>
                                         <td class="small text-muted"><div class="rag-1line" style="max-width:200px"><{php=>echo htmlspecialchars(return=>$row["sources"],ENT_QUOTES);}></div></td>
-                                        <td class="small text-muted"><{$row->addtime}></td>
+                                        <td class="small text-muted text-nowrap"><{$row->addtime}></td>
                                         <td>
                                             <div class="d-flex flex-nowrap gap-1">
                                                 <a href="javascript:void(0);" class="btn btn-sm btn-outline-primary text-nowrap rag-detail">详情</a>
