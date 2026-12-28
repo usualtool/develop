@@ -1,5 +1,6 @@
 <?php
 namespace Controller\Ut_rag\Admin;
+use usualtool\Lib\Route;
 use Model\Ut_rag\Kb as KbModel;
 use Model\Ut_rag\Log as LogModel;
 class Chat{
@@ -15,11 +16,47 @@ class Chat{
         $do=$_GET["do"] ?? "";
         if($do==="stream"){
             $this->stream();
+            return;
+        }
+        if($do==="my"){
+            $this->my();
+            return;
+        }
+        if($do==="detail"){
+            $this->detail();
+            return;
         }
         $kb=new KbModel();
-        $this->app->Runin("title","对话测试");
+        $this->app->Runin("title","对话");
         $this->app->Runin("ready",$kb->Chunkable());
+        $this->app->Runin("askurl",Route::Link("ut-rag","chat","do=stream","admin"));
+        $this->app->Runin("myurl",Route::Link("ut-rag","chat","do=my","admin"));
+        $this->app->Runin("detailurl",Route::Link("ut-rag","chat","do=detail","admin"));
         $this->app->Open("chat.cms");
+    }
+    private function my(){
+        header('Content-Type: application/json;charset=utf-8');
+        $ip=LogModel::ClientIP();
+        $limit=max(1,min(100,intval($_GET["limit"] ?? 50)));
+        $items=(new LogModel())->Mine($ip,$limit);
+        echo json_encode(array("ip"=>$ip,"items"=>$items),JSON_UNESCAPED_UNICODE);
+    }
+    private function detail(){
+        header('Content-Type: application/json;charset=utf-8');
+        $q=trim((string)($_GET["q"] ?? ""));
+        $ip=LogModel::ClientIP();
+        if($q===""){
+            http_response_code(400);
+            echo json_encode(array("error"=>"缺少参数 q"),JSON_UNESCAPED_UNICODE);
+            return;
+        }
+        $row=(new LogModel())->Detail($ip,$q);
+        if(!$row){
+            http_response_code(404);
+            echo json_encode(array("error"=>"未找到该提问的回答"),JSON_UNESCAPED_UNICODE);
+            return;
+        }
+        echo json_encode($row,JSON_UNESCAPED_UNICODE);
     }
     private function stream(){
         if(session_status()===PHP_SESSION_ACTIVE){
