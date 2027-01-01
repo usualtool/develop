@@ -14,13 +14,19 @@
                                 <div class="table-responsive" id="ut-auto">
                                 <table class="table">
                                     <tr class="bg-light">
-                                        <td width="20%"><b>日期</b></td>
+                                        <td width="18%"><b>日期</b></td>
                                         <td><b>错误内容</b></td>
                                     </tr>
                                     <{loop=>$log_error $rows}>
                                         <tr>
                                             <td class="text-nowrap"><{$rows->time}></td>
-                                            <td><{$rows->content}></td>
+                                            <td style="word-break:break-all">
+                                                <button type="button" class="btn btn-sm btn-outline-primary ut-ai-btn" data-id="<{$rows->id}>">AI解析</button> 
+                                                <{$rows->content}>
+                                            </td>
+                                        </tr>
+                                        <tr class="d-none" id="ut-ai-panel-<{$rows->id}>">
+                                            <td colspan="3" class="bg-light"></td>
                                         </tr>
                                     <{/loop}>
                                 </table>
@@ -33,4 +39,58 @@
             </div>
         </div>
     </div>
+<script>
+$(function(){
+    var AI_URL="<{$aiurl}>";
+    function esc(s){
+        return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+            return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+        });
+    }
+    function badgeCls(sev){
+        var map={1:"secondary",2:"info",3:"warning",4:"danger",5:"dark"};
+        return map[parseInt(sev,10)] || "secondary";
+    }
+    function render(d){
+        var loc=d.file?"<span class=\"small text-muted\">"+esc(d.file)+(d.line?":"+d.line:"")+"</span>":"";
+        if(d.error){
+            return "<div class=\"alert alert-danger mb-0\"><b>解析失败：</b>"+esc(d.error)+
+                   (loc?"<div class=\"mt-1\">"+loc+"</div>":"")+"</div>";
+        }
+        var head="<div class=\"d-flex align-items-center gap-2 mb-2\">"+
+                 "<span class=\"badge text-bg-"+badgeCls(d.severity)+"\">"+esc(d.level||"Error")+"</span>"+
+                 "<span class=\"badge text-bg-light\">严重度 "+(d.severity||"-")+"</span>"+
+                 loc+"</div>";
+        var tip=d.notice?"<div class=\"alert alert-warning py-1 px-2 small mb-2\">"+esc(d.notice)+"</div>":"";
+        var body="";
+        if(d.summary){ body+="<div class=\"mb-2\"><b>结论：</b>"+esc(d.summary)+"</div>"; }
+        if(d.cause){ body+="<div class=\"mb-2\"><b>原因：</b>"+esc(d.cause)+"</div>"; }
+        if(d.fix){ body+="<div class=\"mb-0\"><b>修复：</b><span style=\"white-space:pre-wrap\">"+esc(d.fix)+"</span></div>"; }
+        return "<div class=\"p-2\">"+tip+head+body+"</div>";
+    }
+    $(document).on("click",".ut-ai-btn",function(){
+        var btn=$(this), id=btn.data("id"), row=$("#ut-ai-panel-"+id);
+        if(btn.data("done")==="1"){
+            row.toggleClass("d-none");
+            return;
+        }
+        btn.prop("disabled",true).text("分析中...");
+        var t0=Date.now();
+        var timer=setInterval(function(){
+            btn.text("分析中 "+Math.round((Date.now()-t0)/1000)+"s");
+        },1000);
+        $.post(AI_URL,{id:id},function(d){
+            clearInterval(timer);
+            row.find("td").html(render(d));
+            row.removeClass("d-none");
+            btn.prop("disabled",false).data("done","1").text("AI解析");
+        },"json").fail(function(xhr){
+            clearInterval(timer);
+            row.find("td").html("<div class=\"alert alert-danger mb-0\">请求失败（HTTP "+xhr.status+"）</div>");
+            row.removeClass("d-none");
+            btn.prop("disabled",false).text("AI解析");
+        });
+    });
+});
+</script>
 <{include "foot.cms"}>
